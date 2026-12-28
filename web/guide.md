@@ -27,6 +27,8 @@ mots: écrire message envoyer image photo fichier joindre coller glisser écran 
 ## Appel vocal
 mots: appel appeler téléphone parler voix micro raccrocher sous-titres entend coupe parole
 - Bouton Appeler sur l'accueil, menu, ou Ctrl + E. Il parle, elle répond à voix haute. Boutons : Micro (couper), Raccrocher, Sous-titres.
+- Haut-parleur ou écouteur (téléphone seulement) : le bouton Haut-parleur. Les touches de volume règlent l'appel. En haut, l'appli dit ce qu'elle fait : t'écoute, réfléchit, parle, ou l'action en cours.
+- En appel elle répond vite pour papoter, et réfléchit à fond pour du code ou une demande compliquée : elle prévient, puis dit le résultat. Lui parler pendant ce temps ajoute une précision ; « stop » l'arrête.
 - Elle n'entend pas : vérifier l'autorisation du micro, puis Réglages, Appel, Micro et Sensibilité. Elle le coupe trop vite : monter « Temps avant de répondre ». Elle s'entend elle-même : éteindre « Tu peux lui couper la parole ».
 - Sa voix passe par fish.audio, sa voix à lui reste sur le PC.
 

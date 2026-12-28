@@ -57,10 +57,11 @@
 <button class="rond" id="pause" aria-label="Pause the effects" aria-pressed="false"><svg class="ic"><use href="/icones.svg#pause"/></svg></button>
 
 <section id="appel" aria-label="Voice call" hidden>
-  <p id="duree"><b>00:00</b><span id="phase" aria-live="polite"></span></p>
+  <p id="duree"><b>00:00</b><span id="phase" aria-live="polite"></span><em id="fait" aria-live="polite" hidden></em></p>
   <canvas id="onde" aria-hidden="true"></canvas>
   <div id="sous" aria-live="polite"><p class="lui"></p><p class="elle"></p></div>
   <div class="commandes">
+    <button class="gros" id="a-haut" aria-pressed="true" hidden><span><svg class="ic"><use href="/icones.svg#volume-2"/></svg></span>Speaker</button>
     <button class="gros" id="a-micro" aria-pressed="false"><span><svg class="ic"><use href="/icones.svg#mic"/></svg></span>Mic</button>
     <button class="gros raccroche" id="a-fin"><span><svg class="ic"><use href="/icones.svg#phone-off"/></svg></span>Hang up</button>
     <button class="gros" id="a-sous" aria-pressed="true"><span><svg class="ic"><use href="/icones.svg#captions"/></svg></span>Subtitles</button>

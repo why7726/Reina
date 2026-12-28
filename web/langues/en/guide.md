@@ -27,6 +27,8 @@ mots: write message send image photo picture file attach paste drag screen chat 
 ## Voice call
 mots: call calling phone speak talk voice microphone hang up subtitles hear interrupt
 - Call button on the home screen, menu, or Ctrl + E. They speak, she answers out loud. Buttons: Mic (mute), Hang up, Subtitles.
+- Speaker or earpiece (phone only): the Speaker button. The volume keys set the call volume. At the top, the app says what she’s doing: listening, thinking, talking, or the current action.
+- On a call she answers fast for small talk, and thinks hard for code or complex requests: she says so, then tells the result. Talking to her meanwhile adds a detail; “stop” stops her.
 - She can’t hear them: check the microphone permission, then Settings, Call, Microphone and Sensitivity. She cuts them off too fast: raise the wait before answering. She hears herself: turn off “You can interrupt her”.
 - Her voice goes through fish.audio, their own voice stays on the PC.
 

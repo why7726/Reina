@@ -38,7 +38,7 @@ export const CODE = [
   [P + 'tel.js', "`il y a ${j | 0} min`", "`${j | 0} min ago`"], [P + 'tel.js', "`il y a ${j / 60 | 0} h`", "`${j / 60 | 0} h ago`"], [P + 'tel.js', "Reprendre, ${q}", "Resume, ${q}"],
   [P + 'pages.js', "n: 'Sous-titres'", "n: 'Subtitles'"],
   [P + 'reina.js', "`Encore debout${p} ? Je suis là.`", "`Still up${p}? I’m here.`"],
-  ['app/voix.js', "language: 'fr'", "language: 'en'"],
+  ['app/voix.js', "LG = 'fr'", "LG = 'en'"],
 ];
 
 // textes écrits par les feuilles de style

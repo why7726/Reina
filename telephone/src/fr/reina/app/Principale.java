@@ -7,6 +7,7 @@ import android.content.*;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.*;
+import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.net.*;
 import android.os.*;
@@ -26,6 +27,19 @@ public final class Principale extends Activity {
   private WebView w; private Pont pont; private final Handler main = new Handler(Looper.getMainLooper()); private final ExecutorService fond = Executors.newCachedThreadPool();
   private volatile boolean visible; private volatile String attente, marges = "0,0,0"; private boolean prete; private long depuis;
   private PermissionRequest micro; private ValueCallback<Uri[]> choix; private Uri photo; private final List<Uri> partages = Collections.synchronizedList(new ArrayList<>());
+
+  @SuppressWarnings("deprecation") private void sonAppel(String q) {
+    AudioManager m = getSystemService(AudioManager.class); boolean neuf = Build.VERSION.SDK_INT >= 31;
+    if (q.isEmpty()) { if (neuf) m.clearCommunicationDevice(); else m.setSpeakerphoneOn(false); m.setMode(AudioManager.MODE_NORMAL); setVolumeControlStream(AudioManager.STREAM_MUSIC); return; }
+    m.setMode(AudioManager.MODE_IN_COMMUNICATION); setVolumeControlStream(AudioManager.STREAM_VOICE_CALL); AudioDeviceInfo casque = null, haut = null, oreille = null;
+    for (AudioDeviceInfo d : neuf ? m.getAvailableCommunicationDevices() : Arrays.asList(m.getDevices(AudioManager.GET_DEVICES_OUTPUTS))) switch (d.getType()) {
+      case AudioDeviceInfo.TYPE_BUILTIN_SPEAKER: haut = d; break; case AudioDeviceInfo.TYPE_BUILTIN_EARPIECE: oreille = d; break;
+      case AudioDeviceInfo.TYPE_BLUETOOTH_SCO: case AudioDeviceInfo.TYPE_BLE_HEADSET: case AudioDeviceInfo.TYPE_WIRED_HEADSET: case AudioDeviceInfo.TYPE_WIRED_HEADPHONES: case AudioDeviceInfo.TYPE_USB_HEADSET: case AudioDeviceInfo.TYPE_HEARING_AID: casque = d; break; default: }
+    String vers = "haut".equals(q) || casque == null && !"oreille".equals(q) ? "haut" : casque != null ? "casque" : "oreille";
+    if (neuf) { AudioDeviceInfo d = "haut".equals(vers) ? haut : "casque".equals(vers) ? casque : oreille; if (d != null) m.setCommunicationDevice(d); } else m.setSpeakerphoneOn("haut".equals(vers));
+    if ("haut".equals(vers)) for (int s : new int[]{AudioManager.STREAM_VOICE_CALL, AudioManager.STREAM_MUSIC}) { int v = Math.round(m.getStreamMaxVolume(s) * .7f); if (m.getStreamVolume(s) < v) try { m.setStreamVolume(s, v, 0); } catch (SecurityException e) { /* mode Ne pas déranger */ } }
+    js("window.sonAppel?.('" + vers + "')");
+  }
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b); depuis = SystemClock.uptimeMillis(); Avis.canaux(this);
@@ -146,6 +160,8 @@ public final class Principale extends Activity {
     @JavascriptInterface public void veille(String quoi) { main.post(() -> {
       boolean a = "appel".equals(quoi); if (a) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); setVolumeControlStream(AudioManager.STREAM_MUSIC);
       Veille.regle(Principale.this, quoi == null || quoi.isEmpty() ? null : quoi); }); }
+    /** Le son pendant un appel : « auto », « haut », « oreille », ou vide pour tout remettre comme avant. */
+    @JavascriptInterface public void son(String q) { main.post(() -> sonAppel(q == null ? "" : q)); }
     @JavascriptInterface public void agent(boolean on) { main.post(() -> Fil.regle(Principale.this, on)); }
     /** Sans cette permission, Samsung finit par endormir l'application et ses messages arrivent en retard. */
     @JavascriptInterface public boolean libre() { return getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName()); }
