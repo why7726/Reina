@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/logo_traits"><target android:name="t0" android:animation="@animator/trait0"/><target android:name="t1" android:animation="@animator/trait1"/><target android:name="t2" android:animation="@animator/trait2"/></animated-vector>

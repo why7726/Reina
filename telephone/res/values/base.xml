@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="fond">#050506</color><color name="papier">#F4F3F1</color>
+  <style name="Reina" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/fond</item>
+    <item name="android:colorAccent">@color/papier</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
+    <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+    <item name="android:windowSplashScreenBackground">@color/fond</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/ouverture</item>
+    <item name="android:windowSplashScreenAnimationDuration">760</item>
+  </style>
+  <string name="appeler">Call Reina</string><string name="nouvelle">New chat</string><string name="photo">Show a photo</string>
+</resources>

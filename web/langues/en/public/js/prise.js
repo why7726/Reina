@@ -1,0 +1,2 @@
+// Prise de son du micro, dans le fil audio.
+registerProcessor('prise', class extends AudioWorkletProcessor { constructor() { super(); this.r = 0; this.o = new Int16Array(480); this.n = 0; this.a = 0; this.k = 0; } process([e]) { const c = e[0]; if (!c) return true; const q = sampleRate / 16000; for (const v of c) { this.a += v; this.k++; this.r++; if (this.r >= q) { this.r -= q; this.o[this.n++] = Math.max(-1, Math.min(1, this.a / this.k)) * 32767; this.a = this.k = 0; if (this.n === 480) { this.port.postMessage(this.o.slice()); this.n = 0; } } } return true; } });

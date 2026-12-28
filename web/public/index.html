@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr" data-theme="encre">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Reina</title><meta name="theme-color" content="#050506">
+<link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="manifest" href="/reina.webmanifest">
+<link rel="preload" href="/polices/archivo/files/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ecran.css"><link rel="stylesheet" href="/tel.css"><link rel="stylesheet" href="/agent.css"><link rel="stylesheet" href="/depart.css">
+<script>if (/ReinaTel/.test(navigator.userAgent)) document.documentElement.classList.add('tel');</script>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head>
+<body class="avant">
+<a class="saute" href="#texte">Aller au message</a>
+<canvas id="ciel" aria-hidden="true"></canvas>
+<canvas id="elle" role="img" aria-label="Reina, dessinée en temps réel"></canvas>
+<div id="voile" aria-hidden="true"></div>
+<div id="signes" aria-hidden="true"></div>
+
+<header id="barre">
+  <button class="marque" id="accueil" aria-label="Accueil"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#marque"/></svg></button>
+  <button class="titre" id="titre" title="Renommer"></button>
+  <div class="droite">
+    <button class="etat" id="installe" hidden></button>
+    <button class="etat" id="etat" aria-live="polite"><i></i><span>Connexion</span></button>
+    <button class="rond" id="sonne" aria-label="Couper sa voix" aria-pressed="false"><svg class="ic"><use href="/icones.svg#volume-2"/></svg></button>
+    <button class="rond" id="ouvre-menu" aria-label="Menu" aria-expanded="false"><svg class="ic"><use href="/icones.svg#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="scene">
+  <section id="papote" aria-label="Discussion">
+    <div id="entete">
+      <p id="heure"><b>--:--</b><span></span></p>
+      <h1 class="mot" aria-label="Reina"><svg viewBox="0 0 560 100" aria-hidden="true"><use href="#mot"/></svg></h1>
+      <p id="salut"></p>
+    </div>
+    <div id="fil" role="log" aria-live="polite" tabindex="0"></div>
+    <button id="bas" class="rond" aria-label="Revenir en bas" hidden><svg class="ic"><use href="/icones.svg#chevron-down"/></svg></button>
+    <form id="saisie">
+      <div id="joints" hidden></div>
+      <label for="texte" class="cache">Ton message</label>
+      <button type="button" class="rond" id="dicte" aria-label="Dicter"><svg class="ic"><use href="/icones.svg#mic"/></svg></button>
+      <input type="file" id="choix-image" multiple hidden>
+      <button type="button" class="rond" id="joint" aria-label="Joindre un fichier ou une image" title="Joindre un fichier ou une image"><svg class="ic"><use href="/icones.svg#paperclip"/></svg></button>
+      <button type="button" class="rond" id="oeil" aria-label="Montrer mon écran" title="Montrer mon écran" hidden><svg class="ic"><use href="/icones.svg#monitor"/></svg></button>
+      <textarea id="texte" rows="1" placeholder="Dis-lui quelque chose" autocomplete="off"></textarea>
+      <button type="submit" class="rond plein" id="envoie" aria-label="Envoyer"><svg class="ic"><use href="/icones.svg#arrow-up"/></svg></button>
+    </form>
+    <nav id="raccourcis" aria-label="Raccourcis">
+      <button data-va="appel"><span><svg class="ic"><use href="/icones.svg#phone"/></svg></span>Appeler</button>
+      <button data-va="discussions"><span><svg class="ic"><use href="/icones.svg#message-circle"/></svg></span>Discussions</button>
+      <button data-va="styles"><span><svg class="ic"><use href="/icones.svg#palette"/></svg></span>Styles</button>
+      <button data-va="atelier"><span><svg class="ic"><use href="/icones.svg#code-xml"/></svg></span>Atelier</button>
+      <button data-va="reglages"><span><svg class="ic"><use href="/icones.svg#settings-2"/></svg></span>Réglages</button>
+    </nav>
+  </section>
+</main>
+<button class="rond" id="pause" aria-label="Mettre les effets en pause" aria-pressed="false"><svg class="ic"><use href="/icones.svg#pause"/></svg></button>
+
+<section id="appel" aria-label="Appel vocal" hidden>
+  <p id="duree"><b>00:00</b><span id="phase" aria-live="polite"></span></p>
+  <canvas id="onde" aria-hidden="true"></canvas>
+  <div id="sous" aria-live="polite"><p class="lui"></p><p class="elle"></p></div>
+  <div class="commandes">
+    <button class="gros" id="a-micro" aria-pressed="false"><span><svg class="ic"><use href="/icones.svg#mic"/></svg></span>Micro</button>
+    <button class="gros raccroche" id="a-fin"><span><svg class="ic"><use href="/icones.svg#phone-off"/></svg></span>Raccrocher</button>
+    <button class="gros" id="a-sous" aria-pressed="true"><span><svg class="ic"><use href="/icones.svg#captions"/></svg></span>Sous-titres</button>
+  </div>
+</section>
+
+<div id="rideau" hidden></div>
+<aside id="menu" aria-label="Menu" hidden></aside>
+<dialog id="page"><div id="page-corps" tabindex="-1"></div></dialog>
+<dialog id="palette" aria-label="Commandes rapides"></dialog>
+<div id="bulles" popover="manual" role="status" aria-live="polite"></div>
+<canvas id="trainee" aria-hidden="true"></canvas>
+
+<div id="intro" aria-hidden="true">
+  <svg class="i-marque" viewBox="0 0 64 64"><g class="traits"><path d="M8 54 14 10 30 27"/><path d="M56 54 50 10 34 27"/><path d="M20 54 32 38 44 54"/></g><g class="pleins"><use href="#marque"/></g></svg>
+  <svg class="i-mot" viewBox="0 0 560 100"><g id="i-lettres"></g></svg>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="marque" viewBox="0 0 64 64"><path fill="currentColor" d="M13 7 31 26 24.5 33 19.5 27.500 16.500 57H6Z"/><path fill="currentColor" d="M51 7 33 26 39.500 33 44.500 27.500 47.500 57H58Z"/><path fill="currentColor" d="M32 35 45 57H34.500L32 52.500 29.500 57H19Z"/></symbol>
+  <symbol id="mot" viewBox="0 0 560 100"></symbol>
+</defs></svg>
+<script type="module" src="/js/reina.js"></script>
+</body>
+</html>

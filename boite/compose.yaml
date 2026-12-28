@@ -1,0 +1,22 @@
+# Reina sur ton NAS ou ton petit serveur. Démarrer : docker compose up -d    Le code : docker logs reina
+services:
+  reina:
+    image: reina
+    build: { context: .., dockerfile: boite/Dockerfile }
+    container_name: reina
+    restart: unless-stopped            # elle revient toute seule quand la machine redémarre
+    ports: ["8790:8792"]
+    environment:
+      TZ: Europe/Paris                 # pour que ses missions partent à la bonne heure
+      PUID: 1000                       # ton utilisateur sur le NAS (commande : id)
+      PGID: 1000
+      # REINA_DICTEE: small            # dictée plus précise, demande 1 Go de plus
+    volumes:
+      - ./donnees:/donnees             # sa mémoire et ses clés : à sauvegarder, à ne jamais partager
+      - ./fichiers:/fichiers           # ses fichiers à elle
+      # - /volume1/photos:/partage/Photos      un dossier que tu veux lui ouvrir ( :ro à la fin pour lecture seule)
+    extra_hosts: ["host.docker.internal:host-gateway"]   # pour trouver Ollama ou LM Studio sur la même machine
+    security_opt: ["seccomp=unconfined"]                 # laisse Chromium enfermer les sites qu'elle visite dans sa propre cage
+    mem_limit: 2g                        # elle ne peut pas étouffer les autres services de la machine
+    cpus: 2
+    pids_limit: 512

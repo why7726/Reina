@@ -1,0 +1,1 @@
+const { contextBridge, ipcRenderer, webUtils } = require('electron'); contextBridge.exposeInMainWorld('bureau', { chemin: f => { try { return webUtils.getPathForFile(f); } catch { return ''; } }, dossier: () => ipcRenderer.invoke('dossier'), couleur: (f, t) => ipcRenderer.send('couleur', f, t), cache: f => ipcRenderer.on('cache', () => f()) });

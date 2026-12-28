@@ -1,0 +1,3 @@
+#!/bin/sh
+# Un nouveau code pour relier un navigateur : docker exec reina reina-code
+curl -fsS -X POST -H 'Content-Type: application/json' -H "X-Reina-Interne: $(cat /donnees/interne.cle)" -d '{}' http://127.0.0.1:8790/api/telephone/code | tr -d '"'; echo

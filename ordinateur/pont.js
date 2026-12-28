@@ -1,0 +1,3 @@
+const { contextBridge, ipcRenderer: i } = require('electron'), d = (n, ...a) => i.invoke(n, ...a);
+contextBridge.exposeInMainWorld('loin', { version: process.argv.find(a => a.startsWith('--reina-version='))?.slice(16) || '1.0', installe: p => { i.removeAllListeners('maj'); i.on('maj', (e, q, x) => window.dispatchEvent(new CustomEvent('maj-etat', { detail: [q, x] }))); return d('installe', p); }, telecharge: p => d('telecharge', p), ecran: () => d('ecran'), notifie: (t, f) => i.send('notifie', t, f), accueil: () => i.send('accueil'), oublie: () => i.send('oublie'), trouve: () => d('trouve'), associe: (h, c) => d('associe', h, c), tailscale: () => i.send('tailscale') });
+contextBridge.exposeInMainWorld('bureau', { couleur: (f, t) => i.send('couleur', f, t) });

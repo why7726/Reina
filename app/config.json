@@ -1,0 +1,5 @@
+{
+  "nom": "Reina",
+  "muse": { "port": 8765 },
+  "voix": { "modele": "s3-pro-free", "id": "" }
+}

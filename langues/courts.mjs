@@ -1,0 +1,3 @@
+import fs from 'node:fs'; import { FICHIERS, RACINE, segments } from './outil.mjs';
+const FR = /(^|[\s,.(])(à|de|du|des|le|la|les|et|ou|un|une|en|dans|sur|par|pour|avec|il|elle|est|sont|plus|sans|chez|au|aux|ce|cette|ton|ta|tes|son|sa|ses|que|qui|heures?|jours?|lus?|écrits?|noté|fois|hier|demain|oui|non|rien|tout|vide|aucun|aucune|fait)(?=$|[\s,.:)?!])/i;
+for (const f of FICHIERS) { const p = RACINE + '/web/langues/en/' + f.replace(/^web\//, ''), s = fs.readFileSync(p, 'utf8'); for (const [a, b] of segments(f, s)) { const t = s.slice(a, b); if (FR.test(t) && !/^[a-z]+$/.test(t.trim())) console.log(f.replace('web/', '') + ' | ' + s.slice(Math.max(0, a - 25), a).replace(/\n/g, ' ') + '[[' + t.slice(0, 90).replace(/\n/g, '⏎') + ']]'); } }

@@ -1,0 +1,2 @@
+import fs from 'node:fs'; import { FICHIERS, RACINE, segments, lisible } from './outil.mjs';
+const D = JSON.parse(fs.readFileSync('en.json', 'utf8')); for (const f of FICHIERS) { if (/dessin|scene|fond|signes|jeu/.test(f)) continue; const s = fs.readFileSync(RACINE + '/' + f, 'utf8'); const l = [...new Set(segments(f, s).map(([a, b]) => s.slice(a, b).trim()).filter(t => !lisible(t) && !(t in D) && /[a-z]{1,}/i.test(t) && t.length < 40 && !/[=<>#{}\\/;_]|^\.|^[A-Z]+$|^[a-z]+[A-Z]|:$.*x/.test(t)))]; console.log('## ' + f + '\n' + l.join(' ¦ ')); }

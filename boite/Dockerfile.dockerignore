@@ -1,0 +1,19 @@
+# Rien ne part dans l'image sans être listé ici : ni clés, ni mémoire, ni discussions.
+*
+!web/*.js
+!web/oreille.py
+!web/guide.md
+!web/langues
+!web/version.json
+!web/depot.json
+!web/package.json
+!web/package-lock.json
+!web/public
+!app/voix.js
+!app/package.json
+!app/package-lock.json
+!telephone/Reina.apk
+!telephone/pret.json
+!boite/config.json
+!boite/demarre.sh
+!boite/reina-code

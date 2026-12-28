@@ -1,0 +1,1 @@
+{"name":"catgirl","productName":"Catgirl","version":"0.1.0","private":true,"main":"main.js","scripts":{"start":"electron ."},"dependencies":{"electron":"45.8.2","three":"0.188.0"}}

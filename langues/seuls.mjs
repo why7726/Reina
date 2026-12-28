@@ -1,0 +1,3 @@
+// mots français isolés affichés dans du HTML (le reste des petits mots est du code)
+import fs from 'node:fs'; import { FICHIERS, RACINE, segments } from './outil.mjs';
+for (const f of FICHIERS) if (f.includes('/js/')) { const s = fs.readFileSync(RACINE + '/web/langues/en/' + f.replace(/^web\//, ''), 'utf8'); for (const [a, b] of segments(f, s)) { const t = s.slice(a, b).trim(); if (/^[^A-Za-z]*[a-zé]+[^A-Za-z]*$/.test(t) && /[>}]$|[<$]/.test(s[a - 1] + (s[b] || '')) && !/[=\[\]#."']/.test(t)) console.log(f.replace('web/public/js/', '') + ' | ' + s.slice(Math.max(0, a - 45), b + 25).replace(/\n/g, ' ')); } }

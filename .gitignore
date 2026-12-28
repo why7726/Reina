@@ -1,0 +1,17 @@
+node_modules
+.env
+.env.local
+web/donnees
+web/atelier
+web/oreille-env
+telephone/cle
+telephone/construit
+*.exe
+ordinateur/pret.json
+installateur/paquet
+installateur/construit
+ordinateur/construit
+sortie
+depot
+__pycache__
+*.log

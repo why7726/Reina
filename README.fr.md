@@ -1,0 +1,36 @@
+<p align="center"><img src="docs/images/home.webp" alt="L’accueil de Reina : une catgirl dessinée à l’encre à côté d’une zone de discussion" width="860"></p>
+
+<h1 align="center">Reina</h1>
+<p align="center">La catgirl IA qui vit sur ton PC. Évite juste de l’appeler chatbot.</p>
+<p align="center"><a href="../../releases/latest"><b>Télécharger pour Windows</b></a> · <a href="docs/nas.fr.md">L’installer sur un NAS</a> · <a href="README.md">English</a></p>
+
+Reina est une compagne de bureau gratuite. Elle parle, se souvient de toi, va sur internet, s’occupe de tes fichiers et travaille pendant que tu dors. Elle réfléchit avec un modèle qui tourne sur ta carte graphique, ou avec Claude, ChatGPT, Gemini, Grok ou OpenRouter si tu préfères. Pas de compte, et aucun serveur à nous au milieu.
+
+## Installer sur Windows
+
+1. Télécharge `Reina-Setup.exe` dans la [dernière version](../../releases/latest) et lance-le.
+2. Windows peut dire qu’il ne connaît pas l’éditeur, car l’installateur n’est pas signé. Clique sur **Informations complémentaires**, puis **Exécuter quand même**.
+3. Reina se présente et te demande ton prénom, un cerveau, une voix, et si tu veux lui parler à voix haute. Tu peux passer chaque étape.
+
+| Ton PC | Ce qu’elle installe pour toi | Téléchargement |
+| --- | --- | --- |
+| Carte graphique de 22 Go ou plus | Muse Glimmer 1.5 30B | 17 Go |
+| 11 Go ou plus | Gemma 4 12B | 7,4 Go |
+| 7 Go ou plus | Gemma 4 E4B | 5,2 Go |
+| Le reste | Un modèle en ligne, avec ta propre clé | rien |
+
+Elle marche aussi avec Ollama, LM Studio, vLLM, ou un fichier GGUF que tu as déjà. Sa voix passe par [fish.audio](https://fish.audio), qui a une offre gratuite : crée une clé et colle-la. La dictée tourne entièrement sur ton PC.
+
+## Ce qui sort de ton PC
+
+Avec un modèle local, vos discussions restent chez toi. Sortent seulement, quand tu t’en sers : les phrases qu’elle dit à voix haute (fish.audio), ses recherches et les pages qu’elle ouvre, les demandes aux services que tu as branchés, et la recherche de nouvelles versions sur GitHub. Si tu choisis un modèle en ligne, il reçoit vos messages, ses notes sur toi et les fichiers qu’elle lit.
+
+Tes clés et mots de passe sont chiffrés par Windows, et le modèle ne les voit jamais. Elle demande avant de lancer une commande ou de jeter un fichier, et elle ne paie jamais rien.
+
+Sa mémoire, vos discussions et les modèles sont dans `%APPDATA%\Reina`. Une mise à jour ou une désinstallation n’y touche pas : supprime ce dossier toi-même si tu veux tout effacer.
+
+## Un bug, une idée ?
+
+Ouvre une [issue](../../issues), ou écris-moi en message privé. Ne montre pas tes clés ni tes discussions privées sur les captures.
+
+Reina est sous licence [MIT](LICENSE). Le reste (code, dossiers, remerciements) est dans le [README anglais](README.md).
