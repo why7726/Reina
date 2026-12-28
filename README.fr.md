@@ -19,7 +19,7 @@ Reina est une compagne de bureau gratuite. Elle parle, se souvient de toi, va su
 | 7 Go ou plus | Gemma 4 E4B | 5,2 Go |
 | Le reste | Un modèle en ligne, avec ta propre clé | rien |
 
-Elle marche aussi avec Ollama, LM Studio, vLLM, ou un fichier GGUF que tu as déjà. Sa voix passe par [fish.audio](https://fish.audio), qui a une offre gratuite : crée une clé et colle-la. La dictée tourne entièrement sur ton PC.
+Elle marche aussi avec Ollama, LM Studio, vLLM, ou un fichier GGUF que tu as déjà. Sa voix passe par [fish.audio](https://fish.audio), qui a une offre gratuite : crée une clé et colle-la. Avec l’offre gratuite, la voix peut se faire attendre quand il y a du monde : sa réponse s’affiche tout de suite, et le réglage **Voix en appel → Automatique** prend une voix plus rapide au besoin. La dictée tourne entièrement sur ton PC.
 
 ## Ce qui sort de ton PC
 

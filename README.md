@@ -40,7 +40,7 @@ Gemini and OpenRouter offer free keys with limits. Claude, ChatGPT and Grok bill
 
 ### Her voice and her ears
 
-She speaks through [fish.audio](https://fish.audio), which has a free plan: create a key and paste it in. Without one, she writes. Dictation (Whisper) runs entirely on your PC and is an optional download, about 4.5 GB with an NVIDIA card and 1.1 GB without.
+She speaks through [fish.audio](https://fish.audio), which has a free plan: create a key and paste it in. On the free plan her voice can take a while to start when their queue is busy: her words show up right away, and **Voice on calls → Automatic** in the settings picks a faster voice when needed. Without a key, she writes. Dictation (Whisper) runs entirely on your PC and is an optional download, about 4.5 GB with an NVIDIA card and 1.1 GB without.
 
 ## What leaves your PC
 

@@ -27,7 +27,7 @@ mots: write message send image photo picture file attach paste drag screen chat 
 ## Voice call
 mots: call calling phone speak talk voice microphone hang up subtitles hear interrupt
 - Call button on the home screen, menu, or Ctrl + E. They speak, she answers out loud. Buttons: Mic (mute), Hang up, Subtitles.
-- Speaker or earpiece (phone only): the Speaker button. The volume keys set the call volume. At the top, the app says what she’s doing: listening, thinking, talking, or the current action.
+- Speaker or earpiece (phone only): the Speaker button. The volume keys set the call volume. On speaker, tap the screen to interrupt her; on the earpiece or headphones, just talk. At the top, the app says what she’s doing: listening, thinking, talking, or the current action. Slow voice on calls: Settings, Call, “Voice on calls”, Automatic.
 - On a call she answers fast for small talk, and thinks hard for code or complex requests: she says so, then tells the result. Talking to her meanwhile adds a detail; “stop” stops her.
 - She can’t hear them: check the microphone permission, then Settings, Call, Microphone and Sensitivity. She cuts them off too fast: raise the wait before answering. She hears herself: turn off “You can interrupt her”.
 - Her voice goes through fish.audio, their own voice stays on the PC.
@@ -47,7 +47,8 @@ mots: permission allow approve refuse deny step undo file command trash mini sub
 ## Connectors, little PC, passwords
 mots: connector gmail canva drive shopping connect browser little pc website password vault account login username captcha
 - Connect a service: just tell her (“connect Gmail”), a small window opens in the chat and everything happens there. The full list is in Menu, Connectors. She can also build one if they ask.
-- The very first time with Google, they need to create a free key on Google’s page (two or three minutes): the small window guides them. Then Gmail, Drive, Calendar, Docs, Sheets, Slides and Tasks all work.
+- The very first time with Google, they need to create a free key on Google’s page (two or three minutes): the small window guides them. Then Gmail, Drive, Calendar, Docs, Sheets, Slides and Tasks all work. One connection covers them all. The client ID ends in .apps.googleusercontent.com: it is neither the project ID nor the project number.
+- Google says “project quota reached”: pick an old project on console.cloud.google.com, enable the Gmail, Drive, Docs, Sheets, Slides and Calendar APIs and their MCP versions (plus Tasks MCP), fill in Google Auth Platform (Branding, External audience with their address as a test user), then Clients, Create client, Desktop app, tick “AI-powered agent”. In test mode, Google may ask them to sign in again every 7 days.
 - Menu, Her little PC: her own browser, visible live. They can take over, then hand it back. She keeps her logins there; “Erase everything” logs her out.
 - Menu, Passwords: the vault, encrypted on the PC. The app fills in the page, Reina never sees a password and never pays.
 - On the phone, Connectors, Passwords and Workshop are at the top of Settings.

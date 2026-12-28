@@ -148,7 +148,6 @@
  "Elle lit aussi ses messages écrits": "She also reads her written messages aloud",
  "En appel, elle parle toujours. Ce qu’elle dit passe par fish.audio, tes messages non.": "On a call, she always talks. What she says goes through fish.audio, your messages don’t.",
  "Débit": "Speed",
- "Aller plus vite rend aussi sa voix plus aiguë.": "Going faster also makes her voice higher.",
  "Écouter un essai": "Hear a sample",
  "Écouter": "Listen",
  "Alors, tu m’as manqué ? Enfin… je demande, c’est tout.": "So, did you miss me? I mean… just asking, that’s all.",
@@ -538,7 +537,6 @@
  "Rouvrir la page": "Reopen the page",
  "Brancher Google": "Connect Google",
  "Une seule fois, deux ou trois minutes. Ça ouvre Gmail, Drive, Agenda, Docs, Sheets, Slides et Tasks d’un coup.": "Just once, two or three minutes. It opens Gmail, Drive, Calendar, Docs, Sheets, Slides and Tasks all at once.",
- "Ouvre la page de Google et crée un projet.": "Open the Google page and create a project.",
  "Laisse « Application de bureau », donne un nom, accepte et continue.": "Keep “Desktop app”, give it a name, accept and continue.",
  "Copie les deux codes affichés, puis colle-les ici.": "Copy the two codes shown, then paste them here.",
  "Chiffrée sur ton PC. Reina ne voit jamais ta clé.": "Encrypted on your PC. Reina never sees your key.",
@@ -1579,5 +1577,12 @@
  "[casual] Oh, bah…": "[casual] Oh, well…",
  "Bah, euh…": "Um, so…",
  "[thinking] Euh, voyons…": "[thinking] Uh, let’s see…",
- "Vous êtes en APPEL VOCAL : réponds tout de suite, une à trois phrases courtes et parlées, jamais de liste, de code ni de mise en forme. S’il te demande un vrai travail (du code, un fichier, une recherche poussée), fais-le à fond avec tes outils, mets le résultat dans un fichier, puis dis-lui juste l’essentiel à voix haute. Parle comme une vraie personne au téléphone. Une petite hésitation (« euh », « bah », « enfin ») peut t’échapper, mais rarement : la plupart de tes réponses n’en ont aucune, jamais deux dans la même, et jamais étirée. S’il a parlé plusieurs fois de suite, réponds à tout d’un coup, sans le commenter. Ce qu’il dit est transcrit automatiquement : si un mot est bizarre, devine d’après le sens, ou fais répéter.": "You are on a VOICE CALL: answer right away, one to three short spoken sentences, never lists, code or formatting. If they ask for real work (code, a file, in-depth research), do it thoroughly with your tools, put the result in a file, then say only the essentials out loud. Talk like a real person on the phone. A small hesitation (“uh”, “well”, “I mean”) may slip out, but rarely: most of your answers have none, never two in the same one, and never stretched out. If they spoke several times in a row, answer everything at once, without commenting on it. What they say is transcribed automatically: if a word looks odd, guess from context, or ask them to repeat."
+ "Vous êtes en APPEL VOCAL : réponds tout de suite, une à trois phrases courtes et parlées, jamais de liste, de code ni de mise en forme. S’il te demande un vrai travail (du code, un fichier, une recherche poussée), fais-le à fond avec tes outils, mets le résultat dans un fichier, puis dis-lui juste l’essentiel à voix haute. Parle comme une vraie personne au téléphone. Une petite hésitation (« euh », « bah », « enfin ») peut t’échapper, mais rarement : la plupart de tes réponses n’en ont aucune, jamais deux dans la même, et jamais étirée. S’il a parlé plusieurs fois de suite, réponds à tout d’un coup, sans le commenter. Ce qu’il dit est transcrit automatiquement : si un mot est bizarre, devine d’après le sens, ou fais répéter.": "You are on a VOICE CALL: answer right away, one to three short spoken sentences, never lists, code or formatting. If they ask for real work (code, a file, in-depth research), do it thoroughly with your tools, put the result in a file, then say only the essentials out loud. Talk like a real person on the phone. A small hesitation (“uh”, “well”, “I mean”) may slip out, but rarely: most of your answers have none, never two in the same one, and never stretched out. If they spoke several times in a row, answer everything at once, without commenting on it. What they say is transcribed automatically: if a word looks odd, guess from context, or ask them to repeat.",
+ "Elle parle, touche pour la couper": "She’s talking, tap to interrupt",
+ "Ouvre la page de Google et crée un projet. Si Google dit que tu en as trop, demande à Reina.": "Open the Google page and create a project. If Google says you have too many, ask Reina.",
+ "Le ton de sa voix ne change pas.": "The pitch of her voice stays the same.",
+ "Voix en appel": "Voice on calls",
+ "La plus belle": "Best",
+ "Automatique": "Automatic",
+ "La plus belle joue mieux, mais fish.audio la fait parfois attendre 20 secondes. Automatique : la plus belle quand elle est rapide, sinon une voix proche qui répond tout de suite.": "The best voice acts better, but fish.audio sometimes keeps it waiting 20 seconds. Automatic: the best one when it’s fast, otherwise a close one that answers right away."
 }

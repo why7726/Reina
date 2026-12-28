@@ -27,7 +27,7 @@ mots: écrire message envoyer image photo fichier joindre coller glisser écran 
 ## Appel vocal
 mots: appel appeler téléphone parler voix micro raccrocher sous-titres entend coupe parole
 - Bouton Appeler sur l'accueil, menu, ou Ctrl + E. Il parle, elle répond à voix haute. Boutons : Micro (couper), Raccrocher, Sous-titres.
-- Haut-parleur ou écouteur (téléphone seulement) : le bouton Haut-parleur. Les touches de volume règlent l'appel. En haut, l'appli dit ce qu'elle fait : t'écoute, réfléchit, parle, ou l'action en cours.
+- Haut-parleur ou écouteur (téléphone seulement) : le bouton Haut-parleur. Les touches de volume règlent l'appel. Sur haut-parleur, toucher l'écran la coupe ; à l'écouteur ou au casque, il suffit de parler. En haut, l'appli dit ce qu'elle fait : t'écoute, réfléchit, parle, ou l'action en cours. Voix lente en appel : Réglages, Appel, « Voix en appel », Automatique.
 - En appel elle répond vite pour papoter, et réfléchit à fond pour du code ou une demande compliquée : elle prévient, puis dit le résultat. Lui parler pendant ce temps ajoute une précision ; « stop » l'arrête.
 - Elle n'entend pas : vérifier l'autorisation du micro, puis Réglages, Appel, Micro et Sensibilité. Elle le coupe trop vite : monter « Temps avant de répondre ». Elle s'entend elle-même : éteindre « Tu peux lui couper la parole ».
 - Sa voix passe par fish.audio, sa voix à lui reste sur le PC.
@@ -47,7 +47,8 @@ mots: autorisation accord autoriser refuser étape annuler fichier commande corb
 ## Connecteurs, petit PC, mots de passe
 mots: connecteur gmail canva drive courses brancher navigateur petit pc site mot de passe coffre compte connexion identifiant captcha
 - Brancher un service : il suffit de le lui dire (« connecte Gmail »), une petite fenêtre s'ouvre dans la discussion et tout se fait là. La liste complète est dans Menu, Connecteurs. Elle peut aussi en fabriquer un s'il le demande.
-- La toute première fois avec Google, il faut créer une clé gratuite sur la page de Google (deux ou trois minutes) : la petite fenêtre le guide. Ensuite Gmail, Drive, Agenda, Docs, Sheets, Slides et Tasks marchent tous.
+- La toute première fois avec Google, il faut créer une clé gratuite sur la page de Google (deux ou trois minutes) : la petite fenêtre le guide. Ensuite Gmail, Drive, Agenda, Docs, Sheets, Slides et Tasks marchent tous. Une seule connexion suffit pour tous. L'identifiant finit par .apps.googleusercontent.com : ce n'est ni l'ID ni le numéro du projet.
+- Google dit « quota de projets atteint » : prendre un ancien projet sur console.cloud.google.com, y activer les API Gmail, Drive, Docs, Sheets, Slides, Calendar et leurs versions MCP (plus Tasks MCP), remplir Google Auth Platform (Branding, Audience externe avec son adresse en utilisateur test), puis Clients, Créer un client, Application de bureau, cocher « agent basé sur l'IA ». En mode test, Google peut redemander la connexion tous les 7 jours.
 - Menu, Son petit PC : son navigateur à elle, visible en direct. Il peut prendre la main, puis la rendre. Elle y garde ses connexions ; « Tout effacer » l'en déconnecte.
 - Menu, Mots de passe : le coffre, chiffré sur le PC. L'application remplit la page, Reina ne voit jamais un mot de passe et ne paie jamais.
 - Sur téléphone, Connecteurs, Mots de passe et Atelier sont en haut des Réglages.
