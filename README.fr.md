@@ -21,9 +21,13 @@ Reina est une compagne de bureau gratuite. Elle parle, se souvient de toi, va su
 
 Elle marche aussi avec Ollama, LM Studio, vLLM, ou un fichier GGUF que tu as déjà. Sa voix passe par [fish.audio](https://fish.audio), qui a une offre gratuite : crée une clé et colle-la. Avec l’offre gratuite, la voix peut se faire attendre quand il y a du monde : sa réponse s’affiche tout de suite, et le réglage **Voix en appel → Automatique** prend une voix plus rapide au besoin. La dictée tourne entièrement sur ton PC.
 
+Avec une grosse carte graphique, sa voix en appel peut aussi être fabriquée sur ton PC, sans compte : **Réglages → Appel → Sa voix sur ta carte graphique**. Il faut environ 2,5 Go de mémoire graphique libre en plus de son cerveau. C’est testé sur NVIDIA ; sur AMD et Intel, c’est **encore en test**, alors dis-moi ce que ça donne.
+
+En appel, le bouton **Caméra** sert à lui montrer quelque chose : elle reçoit une image quand tu finis ta phrase. Il faut un cerveau qui voit les images.
+
 ## Ce qui sort de ton PC
 
-Avec un modèle local, vos discussions restent chez toi. Sortent seulement, quand tu t’en sers : les phrases qu’elle dit à voix haute (fish.audio), ses recherches et les pages qu’elle ouvre, les demandes aux services que tu as branchés, et la recherche de nouvelles versions sur GitHub. Si tu choisis un modèle en ligne, il reçoit vos messages, ses notes sur toi et les fichiers qu’elle lit.
+Avec un modèle local, vos discussions restent chez toi. Sortent seulement, quand tu t’en sers : les phrases qu’elle dit à voix haute (fish.audio), ses recherches et les pages qu’elle ouvre, les demandes aux services que tu as branchés, et la recherche de nouvelles versions sur GitHub. Si tu choisis un modèle en ligne, il reçoit vos messages, les images de la caméra, ses notes sur toi et les fichiers qu’elle lit.
 
 Tes clés et mots de passe sont chiffrés par Windows, et le modèle ne les voit jamais. Elle demande avant de lancer une commande ou de jeter un fichier, et elle ne paie jamais rien.
 

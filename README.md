@@ -38,9 +38,15 @@ Reina is a free desktop companion. She talks, remembers you, browses the web, ha
 
 Gemini and OpenRouter offer free keys with limits. Claude, ChatGPT and Grok bill you directly for what you use, and you can set a spending limit in Reina. She also works with Ollama, LM Studio, vLLM, or any GGUF file you already have. Bigger models are noticeably better at using her tools.
 
-### Her voice and her ears
+### Her voice, her ears and her eyes
 
-She speaks through [fish.audio](https://fish.audio), which has a free plan: create a key and paste it in. On the free plan her voice can take a while to start when their queue is busy: her words show up right away, and **Voice on calls → Automatic** in the settings picks a faster voice when needed. Without a key, she writes. Dictation (Whisper) runs entirely on your PC and is an optional download, about 4.5 GB with an NVIDIA card and 1.1 GB without.
+She speaks through [fish.audio](https://fish.audio), which has a free plan: create a key and paste it in. On the free plan her voice can take a while to start when their queue is busy: her words show up right away, and **Voice on calls → Automatic** in the settings picks a faster voice when needed. Without a key, she writes.
+
+With a big graphics card, her voice on calls can also be made on your PC, with no account: **Settings → Call → Her voice on your graphics card**. It needs about 2.5 GB of free graphics memory on top of her brain, and downloads 1.8 GB with an NVIDIA card, 1.2 GB with another one. It is tested on NVIDIA; AMD and Intel cards are **still in testing**, so tell me how it goes.
+
+On a call, the **Camera** button lets you show her something: she gets one picture when you finish a sentence. It needs a brain that can see images.
+
+Dictation (Whisper) runs entirely on your PC and is an optional download, about 4.5 GB with an NVIDIA card and 1.1 GB without.
 
 ## What leaves your PC
 
@@ -51,7 +57,7 @@ With a local model, your conversations stay on your PC. These things go out, and
 | The sentences she says out loud | fish.audio, if you gave a key |
 | Search words, and the pages she opens | the search engine and those sites |
 | Requests to a service you connected | that service |
-| Your messages, her notes about you and the files she reads | the online model, **only if you picked one** |
+| Your messages, camera pictures, her notes about you and the files she reads | the online model, **only if you picked one** |
 | A check for new versions | GitHub (can be turned off) |
 
 Your keys and passwords are encrypted by Windows, and the model never sees them. She asks before running a command or throwing a file away, and she never pays for anything.

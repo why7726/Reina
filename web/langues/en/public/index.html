@@ -58,11 +58,13 @@
 
 <section id="appel" aria-label="Voice call" hidden>
   <p id="duree"><b>00:00</b><span id="phase" aria-live="polite"></span><em id="fait" aria-live="polite" hidden></em></p>
+  <div id="cam" hidden><video playsinline muted aria-label="What your camera sees"></video><span>She sees you when you talk</span><button class="rond" id="cam-tourne" aria-label="Switch camera" hidden><svg class="ic"><use href="/icones.svg#refresh-cw"/></svg></button></div>
   <canvas id="onde" aria-hidden="true"></canvas>
   <div id="sous" aria-live="polite"><p class="lui"></p><p class="elle"></p></div>
   <div class="commandes">
     <button class="gros" id="a-haut" aria-pressed="true" hidden><span><svg class="ic"><use href="/icones.svg#volume-2"/></svg></span>Speaker</button>
     <button class="gros" id="a-micro" aria-pressed="false"><span><svg class="ic"><use href="/icones.svg#mic"/></svg></span>Mic</button>
+    <button class="gros" id="a-cam" aria-pressed="false"><span><svg class="ic"><use href="/icones.svg#camera"/></svg></span>Camera</button>
     <button class="gros raccroche" id="a-fin"><span><svg class="ic"><use href="/icones.svg#phone-off"/></svg></span>Hang up</button>
     <button class="gros" id="a-sous" aria-pressed="true"><span><svg class="ic"><use href="/icones.svg#captions"/></svg></span>Subtitles</button>
   </div>

@@ -23,10 +23,10 @@ import org.json.*;
 
 /** Une seule page plein écran, servie par le PC à travers le pont, et tout ce que le téléphone sait faire en plus. */
 public final class Principale extends Activity {
-  private static final String A = "fr.reina.app."; private static final String[] SON = {PermissionRequest.RESOURCE_AUDIO_CAPTURE};
+  private static final String A = "fr.reina.app."; private static final String[] SON = {PermissionRequest.RESOURCE_AUDIO_CAPTURE}, VUE = {PermissionRequest.RESOURCE_VIDEO_CAPTURE};
   private WebView w; private Pont pont; private final Handler main = new Handler(Looper.getMainLooper()); private final ExecutorService fond = Executors.newCachedThreadPool();
   private volatile boolean visible; private volatile String attente, marges = "0,0,0"; private boolean prete; private long depuis;
-  private PermissionRequest micro; private ValueCallback<Uri[]> choix; private Uri photo; private final List<Uri> partages = Collections.synchronizedList(new ArrayList<>());
+  private PermissionRequest micro, camera; private WebChromeClient.FileChooserParams apres; private ValueCallback<Uri[]> choix; private Uri photo; private final List<Uri> partages = Collections.synchronizedList(new ArrayList<>());
 
   @SuppressWarnings("deprecation") private void sonAppel(String q) {
     AudioManager m = getSystemService(AudioManager.class); boolean neuf = Build.VERSION.SDK_INT >= 31;
@@ -69,7 +69,9 @@ public final class Principale extends Activity {
       @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { ViewGroup p = (ViewGroup) v.getParent(); if (p != null) p.removeView(v); v.destroy(); Veille.regle(Principale.this, null); cree(); return true; } });
     w.setWebChromeClient(new WebChromeClient() {
       @Override public void onPermissionRequest(PermissionRequest r) { main.post(() -> {
-        if (!r.getOrigin().toString().startsWith(pont.ici()) || !Arrays.asList(r.getResources()).contains(SON[0])) { r.deny(); return; }
+        List<String> l = Arrays.asList(r.getResources()); if (!r.getOrigin().toString().startsWith(pont.ici())) { r.deny(); return; }
+        if (l.contains(VUE[0]) && !l.contains(SON[0])) { if (voit()) r.grant(VUE); else { camera = r; requestPermissions(new String[]{Manifest.permission.CAMERA}, 4); } return; }
+        if (!l.contains(SON[0])) { r.deny(); return; }
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) r.grant(SON); else { micro = r; requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 1); } }); }
       @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> k, FileChooserParams p) { return choisit(k, p); }
       @Override public Bitmap getDefaultVideoPoster() { return Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888); } });
@@ -112,10 +114,14 @@ public final class Principale extends Activity {
   @Override protected void onStop() { super.onStop(); visible = Fil.ouverte = false; }
   @Override protected void onResume() { super.onResume(); Maj.revient(this); }
   @Override protected void onDestroy() { super.onDestroy(); Veille.regle(this, null); if (w != null) { w.destroy(); w = null; } if (pont != null) pont.ferme(); fond.shutdown(); }
-  @Override public void onRequestPermissionsResult(int n, String[] p, int[] r) { if (n == 1 && micro != null) { if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) micro.grant(SON); else micro.deny(); micro = null; } }
+  @Override public void onRequestPermissionsResult(int n, String[] p, int[] r) { if (n == 1 && micro != null) { if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) micro.grant(SON); else micro.deny(); micro = null; }
+    if (n == 4) { boolean oui = r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED; if (camera != null) { if (oui) camera.grant(VUE); else camera.deny(); camera = null; }
+      if (apres != null) { WebChromeClient.FileChooserParams p2 = apres; ValueCallback<Uri[]> k = choix; apres = null; choix = null; if (oui && k != null) choisit(k, p2); else if (k != null) k.onReceiveValue(null); } } }
+  private boolean voit() { return checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED; }
 
   private boolean choisit(ValueCallback<Uri[]> k, WebChromeClient.FileChooserParams p) {
     if (choix != null) choix.onReceiveValue(null); choix = k; photo = null;
+    if (p.isCaptureEnabled() && !voit()) { apres = p; requestPermissions(new String[]{Manifest.permission.CAMERA}, 4); return true; } // Android l'exige dès que l'application déclare la caméra
     try {
       Intent i;
       if (p.isCaptureEnabled()) {

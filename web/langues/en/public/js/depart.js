@@ -1,13 +1,13 @@
 // Le tout premier lancement, et ce que Reina sait installer toute seule. Elle est là, à côté, pendant qu'on fait connaissance.
 const $ = s => document.querySelector(s), pause = ms => new Promise(r => setTimeout(r, ms));
 const go = n => n > 9.95e9 ? Math.round(n / 1e9) + ' GB' : n > 9.5e8 ? (n / 1e9).toFixed(1) + ' GB' : Math.round(n / 1e6) + ' MB';
-const DIT = { prepare: 'Getting ready', moteur: 'The engine', modele: 'Her brain', outils: 'The tools', dictee: 'Dictation', ecoute: 'Her ear' };
+const DIT = { prepare: 'Getting ready', moteur: 'The engine', modele: 'Her brain', outils: 'The tools', dictee: 'Dictation', ecoute: 'Her ear', voix: 'Her voice' };
 const reste = x => { if (!x.vite || x.fait >= x.total) return ''; const s = (x.total - x.fait) / x.vite; return s < 90 ? ', under two minutes left' : `, about ${Math.round(s / 60)} min left`; };
 let E = null, X = null; // E : ce PC et ce qu'on peut y mettre ; X : l'installation en cours
 
 export function installe(A) {
   A.surInstalle = x => { const avant = X?.etat, q = X?.quoi; X = x; const b = $('#installe'), va = x && ['cours', 'pause', 'rate'].includes(x.etat); b.hidden = !va; if (va) { const p = Math.floor(x.fait / x.total * 100); b.innerHTML = `${A.ic(x.etat === 'cours' ? 'download' : x.etat === 'pause' ? 'pause' : 'circle-alert')}<span>${x.etat === 'cours' ? p + ' %' : x.etat === 'pause' ? 'Paused' : 'Resume'}</span>`; b.title = 'See the install'; }
-    if (x?.etat === 'fini' && avant === 'cours' && q === x.quoi) { E = null; A.bulle(x.quoi === 'dictee' ? 'All set, she can hear you.' : `${x.nom} is installed. She’s waking up. The very first time takes two or three minutes.`); A.tic(880, .1, .05, 1320); } dispatchEvent(new Event('installe')); };
+    if (x?.etat === 'fini' && avant === 'cours' && q === x.quoi) { E = null; A.bulle(x.quoi === 'dictee' ? 'All set, she can hear you.' : x.quoi === 'voix' ? 'Her voice is installed. Call her to hear it.' : `${x.nom} is installed. She’s waking up. The very first time takes two or three minutes.`); A.tic(880, .1, .05, 1320); } dispatchEvent(new Event('installe')); };
   $('#installe').onclick = () => A.va('installe');
   A.depart = async (elle, humeur) => { const d = await A.api('depart').catch(() => null); if (d?.on) await depart(A, humeur); };
 }
@@ -28,10 +28,14 @@ function blocDictee(A) { const d = document.createElement('div'); d.className = 
   const m = () => { if (!E) return; if (enMain('dictee')) { d.innerHTML = barre(A, 'dictee'); return; } d.innerHTML = E.dictee.prete ? `<p class="i-ok">${A.ic('check')}Dictation is installed.</p>` : `<p>Your voice is understood right here on this PC, and never leaves it.</p><button type="button" class="bouton fort" data-i="dictee">${A.ic('download')}Install, about ${go(E.dictee.taille)}</button>`; };
   d.onclick = async e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.i === 'stop') A.surInstalle(await A.api('installe/stop', 'POST', {})); else lance(A, b, { quoi: 'dictee' }); };
   vit(A, d, m); return d; }
+function blocVoix(A) { const d = document.createElement('div'); d.className = 'i-bloc';
+  const m = () => { if (!E) return; if (enMain('voix')) { d.innerHTML = barre(A, 'voix'); return; } d.innerHTML = E.voix.prete ? `<p class="i-ok">${A.ic('check')}Installed. Pick it in Settings, Call, Voice on calls.</p>` : `<p>On calls, her voice is made right here: she answers in one to three seconds, no account needed, and nothing leaves the PC. It takes about 2.5 GB of graphics memory on top of her brain. Still in testing on AMD and Intel cards.${E.voix.ok ? '' : ' Your card may be too small.'}</p><button type="button" class="bouton fort" data-i="voix">${A.ic('download')}Install, about ${go(E.voix.taille)}</button>`; };
+  d.onclick = async e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.i === 'stop') A.surInstalle(await A.api('installe/stop', 'POST', {})); else lance(A, b, { quoi: 'voix' }); };
+  vit(A, d, m); return d; }
 // un bloc se redessine tant qu'il est affiché
 const vit = (A, d, m) => { d.innerHTML = '<p>Looking at your PC…</p>'; const f = async () => { if (d.vu && !d.isConnected) return removeEventListener('installe', f); if (d.isConnected) d.vu = true; if (!E) E = await A.api('installe').catch(e => { d.innerHTML = `<p>${A.esc(e.message)}</p>`; return null; }); if (E?.windows === false) { d.innerHTML = '<p>Automatic install works on Windows. Here, pick an app that’s already running or an online model.</p>'; return; } m(); }; addEventListener('installe', f); f(); };
 
-export function pageInstalle(c, A, tete) { E = null; c.innerHTML = `<div class="colonne cerveau">${tete}<p class="chapeau">Reina takes care of everything. You can keep using your PC and close this page.</p><section class="i-carte"><h3>Her brain, on this PC</h3></section><section class="i-carte"><h3>Her ear</h3></section></div>`; const [a, b] = c.querySelectorAll('.i-carte'); a.append(blocModele(A)); b.append(blocDictee(A)); c.querySelector('[data-ferme]').onclick = A.fermePage; }
+export function pageInstalle(c, A, tete) { E = null; c.innerHTML = `<div class="colonne cerveau">${tete}<p class="chapeau">Reina takes care of everything. You can keep using your PC and close this page.</p><section class="i-carte"><h3>Her brain, on this PC</h3></section><section class="i-carte"><h3>Her ear</h3></section><section class="i-carte"><h3>Her voice on calls, on your graphics card</h3></section></div>`; const [a, b, v] = c.querySelectorAll('.i-carte'); a.append(blocModele(A)); b.append(blocDictee(A)); v.append(blocVoix(A)); c.querySelector('[data-ferme]').onclick = A.fermePage; }
 
 // ------------------------------------------------------------ le premier lancement
 async function depart(A, humeur) {
