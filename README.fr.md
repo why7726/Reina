@@ -2,7 +2,7 @@
 
 <h1 align="center">Reina</h1>
 <p align="center">La catgirl IA qui vit sur ton PC. Évite juste de l’appeler chatbot.</p>
-<p align="center"><a href="../../releases/latest"><b>Télécharger pour Windows, Linux, Mac et Android</b></a> · <a href="https://why7726.github.io/Reina/">Page officielle</a> · <a href="docs/nas.fr.md">L’installer sur un NAS</a> · <a href="README.md">English</a></p>
+<p align="center"><a href="../../releases/latest"><b>Télécharger pour Windows, Linux, Mac et Android</b></a> · <a href="https://projetreina.pages.dev/">Page officielle</a> · <a href="docs/nas.fr.md">L’installer sur un NAS</a> · <a href="README.md">English</a></p>
 
 Reina est une compagne de bureau gratuite. Elle parle, se souvient de toi, va sur internet, s’occupe de tes fichiers et travaille pendant que tu dors. Elle réfléchit avec un modèle qui tourne sur ta carte graphique, ou avec Claude, ChatGPT, Gemini, Grok ou OpenRouter si tu préfères. Pas de compte, et aucun serveur à nous au milieu.
 
