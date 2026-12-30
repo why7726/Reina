@@ -50,8 +50,9 @@ mots: connecteur gmail canva drive courses brancher navigateur petit pc site mot
 - Brancher un service : il suffit de le lui dire (« connecte Gmail »), une petite fenêtre s'ouvre dans la discussion et tout se fait là. La liste complète est dans Menu, Connecteurs. Elle peut aussi en fabriquer un s'il le demande.
 - La toute première fois avec Google, il faut créer une clé gratuite sur la page de Google (deux ou trois minutes) : la petite fenêtre le guide. Ensuite Gmail, Drive, Agenda, Docs, Sheets, Slides et Tasks marchent tous. Une seule connexion suffit pour tous. L'identifiant finit par .apps.googleusercontent.com : ce n'est ni l'ID ni le numéro du projet.
 - Google dit « quota de projets atteint » : prendre un ancien projet sur console.cloud.google.com, y activer les API Gmail, Drive, Docs, Sheets, Slides, Calendar et leurs versions MCP (plus Tasks MCP), remplir Google Auth Platform (Branding, Audience externe avec son adresse en utilisateur test), puis Clients, Créer un client, Application de bureau, cocher « agent basé sur l'IA ». En mode test, Google peut redemander la connexion tous les 7 jours.
-- Menu, Son petit PC : son navigateur à elle, visible en direct. Il peut prendre la main, puis la rendre. Elle y garde ses connexions ; « Tout effacer » l'en déconnecte.
+- Menu, Son petit PC : son navigateur à elle, visible en direct. Il peut prendre la main, puis la rendre. Elle y garde ses connexions ; « Tout effacer » l'en déconnecte. Elle voit la page en image, avec un numéro sur chaque bouton, et peut viser un endroit précis : même les faux boutons marchent. Un captcha ou un paiement, c'est toujours lui.
 - Menu, Mots de passe : le coffre, chiffré sur le PC. L'application remplit la page, Reina ne voit jamais un mot de passe et ne paie jamais.
+- Sur téléphone, si le PC ne répond plus et qu'un modèle est installé dans le téléphone, elle continue toute seule dessus, puis revient quand le PC est là.
 - Sur téléphone, Connecteurs, Mots de passe et Atelier sont en haut des Réglages.
 
 ## Atelier
