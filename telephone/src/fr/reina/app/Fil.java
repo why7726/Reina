@@ -13,11 +13,12 @@ import org.json.*;
 /** Reina Agent : tant que le mode est activé sur le PC, ce fil attend ses messages, même application fermée. Une seule connexion qui dort, pas de va-et-vient. */
 public final class Fil extends Service {
   static volatile boolean ouverte; // la page est à l'écran : c'est elle qui affiche
-  private static volatile Fil la; private volatile boolean fini; private Thread fil; private volatile Socket prise; private PowerManager.WakeLock verrou;
+  private static volatile Fil la; private static volatile boolean enRoute; // demandé, pas encore affiché : l'arrêter là ferait tomber l'appli
+  private volatile boolean fini; private Thread fil; private volatile Socket prise; private PowerManager.WakeLock verrou;
 
   static void regle(Context c, boolean on) {
     c.getSharedPreferences("lien", 0).edit().putBoolean("agent", on).apply(); Intent i = new Intent(c, Fil.class);
-    try { if (!on) c.stopService(i); else if (la == null) c.startForegroundService(i); } catch (RuntimeException ignore) { } // refusé en arrière-plan : il repartira à la prochaine ouverture
+    try { if (!on) { if (la != null || !enRoute) c.stopService(i); } else if (la == null && !enRoute) { enRoute = true; c.startForegroundService(i); } } catch (RuntimeException e) { enRoute = false; } // refusé en arrière-plan : il repartira à la prochaine ouverture
   }
   static void reprend(Context c) { SharedPreferences p = c.getSharedPreferences("lien", 0); if (p.getBoolean("agent", false) && p.getString("cle", null) != null) regle(c, true); }
 
@@ -25,7 +26,8 @@ public final class Fil extends Service {
   @Override public int onStartCommand(Intent i, int f, int id) {
     Avis.canaux(this); la = this;
     Notification n = new Notification.Builder(this, "agent").setSmallIcon(R.drawable.n_reina).setColor(0xFF050506).setOngoing(true).setContentTitle(Mot.t("Reina Agent est activé")).setContentText(Mot.t("Je te préviens dès que j’ai du nouveau.")).setContentIntent(Avis.ouvre(this, "fr.reina.app.MISSIONS", null)).build();
-    try { if (Build.VERSION.SDK_INT >= 34) startForeground(8, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE); else startForeground(8, n); } catch (RuntimeException e) { stopSelf(); return START_NOT_STICKY; }
+    try { if (Build.VERSION.SDK_INT >= 34) startForeground(8, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE); else startForeground(8, n); } catch (RuntimeException e) { enRoute = false; stopSelf(); return START_NOT_STICKY; }
+    enRoute = false; if (!getSharedPreferences("lien", 0).getBoolean("agent", false)) { stopSelf(); return START_NOT_STICKY; }
     if (fil == null) { verrou = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "reina:fil"); verrou.setReferenceCounted(false); fil = new Thread(this::ecoute, "agent"); fil.start(); }
     return START_STICKY;
   }

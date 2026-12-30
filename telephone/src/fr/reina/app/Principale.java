@@ -47,7 +47,7 @@ public final class Principale extends Activity {
     if (Build.VERSION.SDK_INT >= 31) getSplashScreen().setOnExitAnimationListener(v -> v.remove());
     if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::recule);
     try { pont = new Pont(this, this::partage); } catch (IOException e) { Toast.makeText(this, Mot.t("Reina ne peut pas démarrer : ") + e.getMessage(), Toast.LENGTH_LONG).show(); finish(); return; }
-    intention(getIntent()); cree(); if (pont.relie()) { Suivi.programme(this); Fil.reprend(this); }
+    intention(getIntent()); cree(); guette(); if (pont.relie()) { Suivi.programme(this); Fil.reprend(this); }
     // l'écran d'ouverture reste jusqu'à ce que la page soit dessinée : le logo passe de l'un à l'autre sans coupure
     final ViewTreeObserver o = w.getViewTreeObserver();
     o.addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() { @Override public boolean onPreDraw() { if (!prete && SystemClock.uptimeMillis() - depuis < 7000) return false; if (o.isAlive()) o.removeOnPreDrawListener(this); else if (w != null) w.getViewTreeObserver().removeOnPreDrawListener(this); return true; } });
@@ -113,7 +113,15 @@ public final class Principale extends Activity {
   @Override protected void onStart() { super.onStart(); visible = Fil.ouverte = true; Cerveau.de(this).avant(); Cerveau.de(this).ecoute = e -> js("window.cerveau?.(" + e + ")"); Avis.lus(this); js("window.dispatchEvent(new Event('revient'))"); }
   @Override protected void onStop() { super.onStop(); visible = Fil.ouverte = false; Cerveau.de(this).arriere(); }
   @Override protected void onResume() { super.onResume(); Maj.revient(this); }
-  @Override protected void onDestroy() { super.onDestroy(); if (isFinishing()) Cerveau.de(this).dors(); Cerveau.de(this).ecoute = null; Veille.regle(this, null); if (w != null) { w.destroy(); w = null; } if (pont != null) pont.ferme(); fond.shutdown(); }
+  /** Prévient la page quand le téléphone perd ou retrouve le réseau : un VPN allumé fait croire à la page qu'il y en a toujours. */
+  private ConnectivityManager.NetworkCallback guet;
+  private void guette() {
+    guet = new ConnectivityManager.NetworkCallback() { final Set<Network> la = new HashSet<>();
+      @Override public synchronized void onAvailable(Network n) { la.add(n); js("window.reseau?.(true)"); }
+      @Override public synchronized void onLost(Network n) { la.remove(n); if (la.isEmpty()) js("window.reseau?.(false)"); } };
+    try { getSystemService(ConnectivityManager.class).registerNetworkCallback(new NetworkRequest.Builder().addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).addCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN).build(), guet); } catch (RuntimeException e) { guet = null; }
+  }
+  @Override protected void onDestroy() { super.onDestroy(); if (guet != null) try { getSystemService(ConnectivityManager.class).unregisterNetworkCallback(guet); } catch (RuntimeException ignore) { } if (isFinishing()) Cerveau.de(this).dors(); Cerveau.de(this).ecoute = null; Veille.regle(this, null); if (w != null) { w.destroy(); w = null; } if (pont != null) pont.ferme(); fond.shutdown(); }
   @Override public void onRequestPermissionsResult(int n, String[] p, int[] r) { if (n == 1 && micro != null) { if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) micro.grant(SON); else micro.deny(); micro = null; }
     if (n == 4) { boolean oui = r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED; if (camera != null) { if (oui) camera.grant(VUE); else camera.deny(); camera = null; }
       if (apres != null) { WebChromeClient.FileChooserParams p2 = apres; ValueCallback<Uri[]> k = choix; apres = null; choix = null; if (oui && k != null) choisit(k, p2); else if (k != null) k.onReceiveValue(null); } } }
