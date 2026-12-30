@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>Reina, the AI catgirl who lives on your computer</title>
 <meta name="description" content="She talks, remembers you, browses the web and works while you sleep. Free and open source, for Windows, Linux, Mac and Android.">
 <meta name="theme-color" content="#050506"><link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -26,10 +26,9 @@
   <section id="haut" data-p="haut">
     <h1 class="cache">Reina</h1>
     <div class="bas">
-      <p class="acc" data-fr="La catgirl IA qui vit sur ton ordinateur.">The AI catgirl who lives on your computer.</p>
+      <div class="gauche-bas"><p id="an" hidden></p><p id="anq" hidden data-fr="avant la nouvelle version">until the new version</p><p class="acc" data-fr="La catgirl IA qui vit sur ton ordinateur.">The AI catgirl who lives on your computer.</p></div>
       <div class="act"><a class="b gros" id="prends" href="#install"><span data-fr="Installer Reina">Get Reina</span></a><button class="bisou" type="button"><svg viewBox="0 0 200 134" aria-hidden="true"><use href="#levres"/></svg><span data-fr="Fais-lui un bisou">Blow her a kiss</span></button></div>
     </div>
-    <p id="an" hidden></p>
   </section>
 
   <section id="parle" class="long" data-p="parle"><div class="colle droite">
@@ -88,7 +87,7 @@
     <h2 data-fr="Elle t'attend.">She's waiting.</h2>
     <button class="bisou grand" type="button" aria-label="Kiss"><svg viewBox="0 0 200 134" aria-hidden="true"><use href="#levres"/></svg></button>
     <p id="dit" role="status"></p>
-    <form class="soutien" id="soutien" hidden><label for="prix" data-fr="Prix libre, même 0">Pay what you want, even 0</label>
+    <form class="soutien" id="soutien"><label for="prix" data-fr="Prix libre, même 0">Pay what you want, even 0</label>
       <span class="prix"><input id="prix" type="text" inputmode="decimal" autocomplete="off" maxlength="7" value="1"><i>€</i></span><button class="b" data-fr="Soutenir">Support</button></form>
     <p class="soutien" id="etoile"><span data-fr="Elle est gratuite. Pour la soutenir :">She's free. To support her:</span> <a class="b" href="https://github.com/why7726/Reina" data-fr="Une étoile sur GitHub">Star her on GitHub</a></p>
     <p class="pareil" data-fr="Don ou pas, c’est la même Reina pour tout le monde. Aucun avantage, aucun accès réservé, jamais.">Tip or no tip, everyone gets the same Reina. No perks, no early access, ever.</p>
