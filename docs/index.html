@@ -27,7 +27,7 @@
     <h1 class="cache">Reina</h1>
     <div class="bas">
       <p class="acc" data-fr="La catgirl IA qui vit sur ton ordinateur.">The AI catgirl who lives on your computer.</p>
-      <div class="act"><a class="b gros" id="prends" href="#install"><span data-fr="Installer Reina">Get Reina</span></a><button class="bisou" type="button"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coeur"/></svg><span data-fr="Fais-lui un bisou">Blow her a kiss</span></button></div>
+      <div class="act"><a class="b gros" id="prends" href="#install"><span data-fr="Installer Reina">Get Reina</span></a><button class="bisou" type="button"><svg viewBox="0 0 200 134" aria-hidden="true"><use href="#levres"/></svg><span data-fr="Fais-lui un bisou">Blow her a kiss</span></button></div>
     </div>
     <p id="an" hidden></p>
   </section>
@@ -86,13 +86,18 @@
 
   <section id="fin" data-p="fin"><div class="bas">
     <h2 data-fr="Elle t'attend.">She's waiting.</h2>
-    <button class="bisou grand" type="button" aria-label="Kiss"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coeur"/></svg></button>
+    <button class="bisou grand" type="button" aria-label="Kiss"><svg viewBox="0 0 200 134" aria-hidden="true"><use href="#levres"/></svg></button>
     <p id="dit" role="status"></p>
-    <div class="soutien"><p data-fr="Elle est gratuite. Si tu veux quand même me soutenir :">She's free. If you want to support me anyway:</p>
-      <a class="b" href="https://github.com/why7726/Reina" data-fr="Une étoile, 0 €">A star, $0</a><a class="b vide" id="don" href="https://github.com/sponsors/why7726" data-fr="Faire un don" hidden>Leave a tip</a></div>
+    <form class="soutien" id="soutien" hidden><label for="prix" data-fr="Prix libre, même 0">Pay what you want, even 0</label>
+      <span class="prix"><input id="prix" type="text" inputmode="decimal" autocomplete="off" maxlength="7" value="1"><i>€</i></span><button class="b" data-fr="Soutenir">Support</button></form>
+    <p class="soutien" id="etoile"><span data-fr="Elle est gratuite. Pour la soutenir :">She's free. To support her:</span> <a class="b" href="https://github.com/why7726/Reina" data-fr="Une étoile sur GitHub">Star her on GitHub</a></p>
+    <p class="pareil" data-fr="Don ou pas, c’est la même Reina pour tout le monde. Aucun avantage, aucun accès réservé, jamais.">Tip or no tip, everyone gets the same Reina. No perks, no early access, ever.</p>
     <footer><a href="https://github.com/why7726/Reina">GitHub</a><a href="https://github.com/why7726/Reina/issues" data-fr="Un bug, une idée">A bug, an idea</a><a href="https://github.com/why7726/Reina/blob/main/LICENSE" data-fr="Licence MIT">MIT licence</a></footer>
   </div></section>
 </main>
-<svg hidden><symbol id="coeur" viewBox="0 0 64 64"><path d="M32 56C6 38 4 22 12 14C20 6 30 12 32 20C34 12 44 6 52 14C60 22 58 38 32 56Z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="haute" d="M6 64C30 47 58 15 80 14C91 13 96 22 100 25C104 22 109 13 120 14C142 15 170 47 194 64C166 59 131 55 100 61C69 55 34 59 6 64Z"/><path id="basse" d="M15 74C45 71 70 68 100 73C130 68 155 71 185 74C169 103 136 122 100 122C64 122 31 103 15 74Z"/>
+  <filter id="gras" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="3" seed="7" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".16 .22" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.1"/><feComposite in="d" operator="in"/></filter>
+</defs><symbol id="levres" viewBox="0 0 200 134"><use href="#haute"/><use href="#basse"/></symbol></svg>
 </body>
 </html>
