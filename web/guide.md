@@ -81,6 +81,14 @@ mots: téléphone android appli portable tailscale relier code apk exe pc cours 
 - Téléphone perdu : Tes appareils, Délier.
 - Sur téléphone, tirer la petite poignée agrandit ou réduit Reina. Depuis une autre application, Partager puis « Montrer à Reina ».
 
+## Modèles : en installer, en changer, choisir la puce
+mots: modèle modèles installer télécharger chercher hugging face gguf qwen gemma llama npu gpu cpu puce processeur carte recommandé hors ligne sans pc sans réseau local
+- Sur PC : menu, Modèles. « Trouver un modèle » cherche dans Hugging Face et dit lequel va bien sur ce PC, est un peu juste ou trop gros. Installer le télécharge, le vérifie et le lance. La poubelle l'efface.
+- « Où il tourne » : Automatique, Carte graphique, Puce NPU ou Processeur. La NPU marche avec les puces Intel Core Ultra ; pour une AMD Ryzen AI, il faut FastFlowLM. Sur NPU ou processeur, elle parle sans outils et sans voir les images.
+- Un petit modèle est plus rapide mais moins malin : il discute, sans outils.
+- Sur téléphone Android : menu, Ce téléphone, Modèles. Elle propose celui qui convient à la mémoire du téléphone et teste elle-même la puce la plus rapide (NPU et Adreno sur Snapdragon récents, processeur partout).
+- Quand le PC ne répond pas, l'appli passe toute seule sur le modèle du téléphone, même sans réseau. Dans ce mode : texte seulement, sans voix, sans outils ni internet. Au retour du PC, le bouton « Ton PC est revenu » ramène chez lui et range la discussion avec les autres.
+
 ## Mises à jour
 mots: mise à jour maj version installer nouveauté update
 - Réglages, Application (ou « Mise à jour » en haut des Réglages sur téléphone) : version, « Rechercher une mise à jour », puis « Installer ». Un point sur le menu signale une nouveauté. Quand Reina est publiée sur GitHub, elle y regarde aussi toute seule ; ça se coupe dans Réglages, Application.
@@ -90,7 +98,7 @@ mots: mise à jour maj version installer nouveauté update
 mots: cerveau modèle claude opus chatgpt gpt grok gemini openrouter clé api ligne cloud gratuit changer
 - Réglages, Cerveau, « Choisir ». « Modèle local » : gratuit et privé. Deux façons : un fichier GGUF lancé par Reina avec llama-server, ou un logiciel déjà ouvert (Ollama, LM Studio, vLLM, llama.cpp) sur ce PC ou un autre de la maison ; « Chercher » le trouve tout seul. N'importe quel modèle marche, et on peut changer le nom affiché. Il lui faut au moins 16 000 tokens de contexte, 32 000 c'est mieux. S'il ne sait pas se servir d'outils, elle peut seulement parler. Sinon : Claude, ChatGPT, Grok, Gemini ou OpenRouter, avec sa propre clé, créée sur leur site puis collée dans la page.
 - Gemini et OpenRouter ont une offre gratuite avec des limites. Les autres se paient à l'usage ; un budget se règle dans Consommation, le coût y est une estimation.
-- Réglages, Cerveau, Modèle local, « Laisser Reina tout installer » : elle télécharge un modèle adapté à la carte graphique et le lance (Windows seulement). On peut mettre en pause et reprendre. La dictée s'installe au même endroit, ou depuis Réglages, Appel, « Installer la dictée ».
+- Réglages, Cerveau, Modèle local, « Laisser Reina tout installer » : elle télécharge un modèle adapté à la carte graphique et le lance (Windows, Linux, ou Mac avec une puce Apple). On peut mettre en pause et reprendre. La dictée s'installe au même endroit, ou depuis Réglages, Appel, « Installer la dictée ».
 - Un cerveau en ligne libère la carte graphique : il marche même pendant un jeu. En échange, ses messages, ses notes et ce qu'elle lit partent chez ce fournisseur. Jamais les mots de passe.
 - L'Atelier a besoin d'un modèle local. Ne lui demande jamais sa clé dans la discussion : elle se colle seulement dans la page.
 

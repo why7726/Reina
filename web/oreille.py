@@ -1,5 +1,5 @@
 import glob, json, os, struct, sys, time
-for d in glob.glob(os.path.join(sys.prefix, 'Lib', 'site-packages', 'nvidia', '*', 'bin')):
+for d in glob.glob(os.path.join(sys.prefix, 'Lib', 'site-packages', 'nvidia', '*', 'bin')) if os.name == 'nt' else []:
     os.add_dll_directory(d)
     os.environ['PATH'] = d + os.pathsep + os.environ['PATH']
 import numpy as np

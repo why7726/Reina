@@ -3,7 +3,7 @@ export function camera(A, { $, bulle, tic, ic, TEL }) {
   const boite = $('#cam'), v = boite.querySelector('video'), b = $('#a-cam'); let flux = null, cote = TEL ? 'environment' : 'user', avant = null, essai = 0;
   const tient = () => flux?.getVideoTracks()[0]?.readyState === 'live', coupe = () => { flux?.getTracks().forEach(t => t.stop()); flux = null; v.srcObject = null; };
   const peint = () => { boite.hidden = !flux; b.setAttribute('aria-pressed', !!flux); };
-  const refus = e => e.name === 'NotAllowedError' ? TEL ? 'The camera is blocked. Allow it for Reina, or update the app.' : 'The camera is blocked. Allow it in Windows: Privacy, Camera.' : ['NotFoundError', 'OverconstrainedError'].includes(e.name) ? 'No camera found.' : e.name === 'NotReadableError' ? 'Another app is already using the camera.' : 'Camera: ' + e.message;
+  const refus = e => e.name === 'NotAllowedError' ? TEL ? 'The camera is blocked. Allow it for Reina, or update the app.' : 'The camera is blocked. Allow it in your computer\'s settings, under Privacy.' : ['NotFoundError', 'OverconstrainedError'].includes(e.name) ? 'No camera found.' : e.name === 'NotReadableError' ? 'Another app is already using the camera.' : 'Camera: ' + e.message;
   async function allume() {
     if (!A.R.vision) return bulle('Her vision is turned off in the settings.'); if (A.etat.muse === 'pret' && !A.etat.voit) return bulle('Her current brain can’t see images.');
     const n = ++essai; coupe(); let f; try { f = await navigator.mediaDevices.getUserMedia({ video: { facingMode: cote, width: { ideal: 1280 }, height: { ideal: 960 } } }); } catch (e) { if (n === essai) { peint(); bulle(refus(e)); } return; }

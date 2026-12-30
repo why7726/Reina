@@ -1,6 +1,6 @@
 // Le téléphone : une porte à part, jamais celle du PC. Tailscale y amène les appareils de l'utilisateur ; chacun doit présenter la clé reçue en se reliant avec un code.
 const fs = require('fs'), path = require('path'), { randomBytes, randomInt, createHash, timingSafeEqual } = require('crypto'), { execFile } = require('child_process'), qr = require('qrcode-generator');
-const TS = ['C:\\Program Files\\Tailscale\\tailscale.exe', 'tailscale'].find(p => p === 'tailscale' || fs.existsSync(p)), h = t => createHash('sha256').update(t).digest('hex');
+const TS = ['C:\\Program Files\\Tailscale\\tailscale.exe', '/Applications/Tailscale.app/Contents/MacOS/Tailscale', 'tailscale'].find(p => p === 'tailscale' || fs.existsSync(p)), h = t => createHash('sha256').update(t).digest('hex');
 const ts = (...a) => new Promise((k, non) => execFile(process.env.REINA_TAILSCALE || TS, a, { timeout: 20000, windowsHide: true }, (e, s, x) => e ? non(new Error(e.code === 'ENOENT' ? 'Tailscale isn’t installed on this PC.' : (x || e.message).trim().split('\n')[0].slice(0, 200))) : k(s)));
 class Telephones {
   constructor({ d, port, log, tous }) { Object.assign(this, { port, log, tous, f: path.join(d, 'telephones.json'), apk: path.join(__dirname, '..', 'telephone', 'Reina.apk') }); try { this.x = JSON.parse(fs.readFileSync(this.f, 'utf8')); } catch { this.x = { actif: !!process.env.REINA_BOITE, appareils: [] }; } this.ip = ''; this.souci = ''; this.rates = []; }

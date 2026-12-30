@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reina, the AI catgirl who lives on your computer</title>
+<meta name="description" content="She talks, remembers you, browses the web and works while you sleep. Free and open source, for Windows, Linux, Mac and Android.">
+<meta name="theme-color" content="#050506"><link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Reina"><meta property="og:description" content="The AI catgirl who lives on your computer. Free, for Windows, Linux, Mac and Android."><meta property="og:type" content="website"><meta property="og:image" content="https://why7726.github.io/Reina/img/carte.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="img/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="dessin/base.webp" as="image">
+<link rel="stylesheet" href="style.css"><script type="module" src="js/page.js"></script>
+</head>
+<body class="avant">
+<a class="saute" href="#install" data-fr="Aller au téléchargement">Skip to download</a>
+<canvas id="ciel" aria-hidden="true"></canvas>
+<div id="fond-mot" aria-hidden="true"><svg viewBox="0 0 526 100"></svg></div>
+<canvas id="elle" role="img" aria-label="Reina, a catgirl drawn in black ink. Her eyes follow you."></canvas>
+<div id="voile" aria-hidden="true"></div><div id="coeurs" aria-hidden="true"></div><canvas id="trainee" aria-hidden="true"></canvas>
+<div id="charge" aria-hidden="true"><svg viewBox="0 0 64 64"><path pathLength="1" d="M13 7 31 26 24.500 33 19.500 27.500 16.500 57H6Z"/><path pathLength="1" d="M51 7 33 26 39.500 33 44.500 27.500 47.500 57H58Z"/><path pathLength="1" d="M32 35 45 57H34.500L32 52.500 29.500 57H19Z"/></svg></div>
+
+<header>
+  <a class="logo" href="#haut" aria-label="Reina"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M13 7 31 26 24.500 33 19.500 27.500 16.500 57H6Z"/><path d="M51 7 33 26 39.500 33 44.500 27.500 47.500 57H58Z"/><path d="M32 35 45 57H34.500L32 52.500 29.500 57H19Z"/></svg></a>
+  <nav><button id="langue" aria-label="Français">FR</button><a href="https://github.com/why7726/Reina">GitHub</a><a class="b" href="#install" data-fr="Télécharger">Download</a></nav>
+</header>
+
+<main>
+  <section id="haut" data-p="haut">
+    <h1 class="cache">Reina</h1>
+    <div class="bas">
+      <p class="acc" data-fr="La catgirl IA qui vit sur ton ordinateur.">The AI catgirl who lives on your computer.</p>
+      <div class="act"><a class="b gros" id="prends" href="#install"><span data-fr="Installer Reina">Get Reina</span></a><button class="bisou" type="button"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coeur"/></svg><span data-fr="Fais-lui un bisou">Blow her a kiss</span></button></div>
+    </div>
+    <p id="an" hidden></p>
+  </section>
+
+  <section id="parle" class="long" data-p="parle"><div class="colle droite">
+    <h2 data-fr="Elle a du répondant.">She talks back.</h2>
+    <ol class="bulles">
+      <li class="lui" data-fr="bonjour !">good morning!</li>
+      <li data-h="taquine" data-fr="Il est 14 h. Mais oui, bonjour.">It's 2 PM. But sure, good morning.</li>
+      <li class="lui" data-fr="j'avais dit quoi sur le café déjà ?">what did I say about coffee again?</li>
+      <li data-h="joie" data-fr="Que tu arrêtais. C'était mardi.">That you were quitting. That was Tuesday.</li>
+      <li class="lui" data-fr="tu te souviens de tout…">you remember everything…</li>
+      <li data-h="genee" data-fr="C'est écrit dans un fichier, chez toi. Tu peux l'effacer. S'il te plaît, ne l'efface pas.">It's in a file, on your disk. You can delete it. Please don't.</li>
+    </ol>
+  </div></section>
+
+  <section id="agit" class="long" data-p="agit"><div class="colle gauche">
+    <h2 data-fr="Tu demandes. Elle le fait.">You ask. She does it.</h2>
+    <p class="dem" data-fr="« Trouve-moi un ramen ouvert ce soir »">“Find me a ramen place open tonight”</p>
+    <ol class="pas">
+      <li><i></i><b data-fr="Cherche sur internet">Searches the web</b><span data-fr="dans sa propre fenêtre, sous tes yeux">in her own window, while you watch</span></li>
+      <li><i></i><b data-fr="Envoie une mini comparer">Sends a mini to compare</b><span data-fr="jusqu'à quatre en même temps">up to four at once</span></li>
+      <li><i></i><b data-fr="Note le tout dans un fichier">Writes it down in a file</b><span data-fr="annulable pendant 14 jours">you can undo it for 14 days</span></li>
+      <li><i></i><b data-fr="Te demande avant d'aller plus loin">Asks before going further</b><span data-fr="elle ne paie jamais rien">she never pays for anything</span></li>
+    </ol>
+    <div class="mini" aria-hidden="true"><img src="img/rei.webp" alt="" width="282" height="340"><img class="f" src="img/rei-ferme.webp" alt="" width="282" height="340"><img class="j" src="img/rei-joie.webp" alt="" width="282" height="340"></div>
+  </div></section>
+
+  <section id="chez" class="long" data-p="chez"><div class="colle bas-c">
+    <h2 class="geant"><span data-fr="Ici, il n'y a">Nobody here</span> <span data-fr="que vous deux.">but you two.</span></h2>
+    <ul class="rien"><li data-fr="Pas de compte.">No account.</li><li data-fr="Pas de serveur à nous.">No server of ours.</li><li data-fr="Pas d'abonnement.">No subscription.</li></ul>
+    <p class="note" data-fr="Avec un modèle installé chez toi, vos discussions restent sur ta machine. Sa voix, les recherches web et les cerveaux en ligne sont au choix, et ce sont les seules choses qui sortent.">With a model on your machine, your chats stay on it. Her voice, web searches and online brains are optional, and they're the only things that go out.</p>
+  </div></section>
+
+  <section id="poche" class="long" data-p="poche"><div class="colle gauche deux">
+    <div class="tel" aria-hidden="true"><div class="ecran"><video src="img/poche.mp4" poster="img/poche.webp" width="540" height="1170" muted loop playsinline preload="none"></video></div></div>
+    <div><h2 data-fr="Même en mode avion.">Even in airplane mode.</h2><p data-fr="L'appli Android fait tourner un petit modèle toute seule, sans PC et sans réseau. Quand ton PC revient, tes discussions rejoignent les autres.">The Android app runs a small model by itself, no PC, no signal. When your PC is back, your chats join the others.</p></div>
+  </div></section>
+
+  <section id="styles" data-p="styles"><div class="colle bas-c">
+    <h2 data-fr="Huit façons d'être Reina.">Eight ways to be Reina.</h2>
+    <div class="past" role="group" aria-label="Styles"></div>
+  </div></section>
+
+  <section id="install" data-p="install"><div class="gauche">
+    <h2 data-fr="Ramène-la chez toi.">Take her home.</h2>
+    <p data-fr="Gratuit et open source. Elle choisit un modèle adapté à ta machine et l'installe toute seule.">Free and open source. She picks a model that fits your machine and installs it herself.</p>
+    <ul class="os">
+      <li data-os="win"><a href="https://github.com/why7726/Reina/releases/latest/download/Reina-Setup.exe"><b>Windows</b><span>Reina-Setup.exe</span></a></li>
+      <li data-os="mac"><a href="https://github.com/why7726/Reina/releases/latest/download/Reina.dmg"><b>Mac</b><span data-fr="puce Apple, M1 ou plus récent">Apple chip, M1 or later</span></a></li>
+      <li data-os="linux"><a href="https://github.com/why7726/Reina/releases/latest/download/Reina.deb"><b>Linux</b><span>Ubuntu, Debian, Mint</span></a><a class="aussi" href="https://github.com/why7726/Reina/releases/latest/download/Reina.AppImage">AppImage</a></li>
+      <li data-os="android"><a href="https://github.com/why7726/Reina/releases/latest/download/Reina.apk"><b>Android</b><span>Reina.apk</span></a></li>
+    </ul>
+    <p class="note"><span data-fr="Ton système va te demander confirmation la première fois : ">Your system will ask you to confirm the first time: </span><a href="https://github.com/why7726/Reina#install" data-fr="voilà pourquoi, et comment faire">here's why, and what to do</a>. <span data-fr="Linux et Mac sont tout neufs, dis-moi ce que ça donne chez toi.">Linux and Mac are brand new, tell me how it goes on yours.</span></p>
+  </div></section>
+
+  <section id="fin" data-p="fin"><div class="bas">
+    <h2 data-fr="Elle t'attend.">She's waiting.</h2>
+    <button class="bisou grand" type="button" aria-label="Kiss"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coeur"/></svg></button>
+    <p id="dit" role="status"></p>
+    <div class="soutien"><p data-fr="Elle est gratuite. Si tu veux quand même me soutenir :">She's free. If you want to support me anyway:</p>
+      <a class="b" href="https://github.com/why7726/Reina" data-fr="Une étoile, 0 €">A star, $0</a><a class="b vide" id="don" href="https://github.com/sponsors/why7726" data-fr="Faire un don" hidden>Leave a tip</a></div>
+    <footer><a href="https://github.com/why7726/Reina">GitHub</a><a href="https://github.com/why7726/Reina/issues" data-fr="Un bug, une idée">A bug, an idea</a><a href="https://github.com/why7726/Reina/blob/main/LICENSE" data-fr="Licence MIT">MIT licence</a></footer>
+  </div></section>
+</main>
+<svg hidden><symbol id="coeur" viewBox="0 0 64 64"><path d="M32 56C6 38 4 22 12 14C20 6 30 12 32 20C34 12 44 6 52 14C60 22 58 38 32 56Z"/></symbol></svg>
+</body>
+</html>

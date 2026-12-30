@@ -30,21 +30,21 @@ class Voix {
     if (this.sonde || this.beau || !this.cle || Date.now() < this.pause || this.bloque?.() || Date.now() - (this.vu || 0) < 45000) return; this.sonde = true; await (this.choix ??= this.choisit()); const t0 = Date.now();
     try { const r = await fetch('https://api.fish.audio/v1/tts', { method: 'POST', headers: { Authorization: 'Bearer ' + this.cle, 'Content-Type': 'application/json', model: BEAU }, body: JSON.stringify({ text: 'Oui.', format: 'mp3', ...(this.c.id ? { reference_id: this.c.id } : {}) }), signal: AbortSignal.timeout(2500) }); if (r.ok) { await r.body.getReader().read(); this.beau = Date.now() - t0 < 2000; if (this.beau) this.log('voix : ' + BEAU + ' est rapide, on la prend'); } } catch {} finally { this.vu = Date.now(); this.sonde = false; }
   }
-  rate(e) { this.log(e.code ? e.message : 'fish.audio : ' + e.message); if (e.code && e.code !== 429) this.pause = Date.now() + 60000; }
+  rate(e) { this.log(e.code ? e.message : 'fish.audio : ' + e.message); if (e.code >= 400 && e.code !== 429) this.pause = Date.now() + 60000; }
   async dit(texte, humeur) {
     await (this.choix ??= this.choisit());
     if (!this.cle || Date.now() < this.pause || this.bloque?.()) return null;
     try {
       const b = { text: `${TON[humeur] || ''} ${texte}`.trim(), format: 'mp3', latency: 'balanced', language: LG };
       if (this.c.id) b.reference_id = this.c.id;
-      const l = []; for await (const x of this.flux(b, null, 60000, this.seule?.() ? [BEAU] : [BEAU, VITE], 8000)) l.push(x); const son = Buffer.concat(l); this.compte?.(b.text.length, son.length); return son.toString('base64');
+      const l = []; for await (const x of this.flux(b, null, 150000, this.seule?.() ? [BEAU] : [BEAU, VITE], 8000)) l.push(x); const son = Buffer.concat(l); this.compte?.(b.text.length, son.length); return son.toString('base64');
     } catch (e) { this.rate(e); return null; }
   }
   // en appel : le son est joué au fur et à mesure qu'il arrive, sans attendre la fin de la phrase. morceau(b) reçoit du PCM 16 bits, 24 kHz
   async coule(texte, humeur, morceau, signal, belle = this.beau) {
     await (this.choix ??= this.choisit()); if (!this.cle || Date.now() < this.pause || this.bloque?.()) return false; let n = 0; const b = { text: `${TON[humeur] || ''} ${texte}`.trim(), format: 'pcm', sample_rate: 24000, latency: 'low', language: LG, ...(this.c.id ? { reference_id: this.c.id } : {}) };
     try {
-      let reste = Buffer.alloc(0); for await (const x of this.flux(b, signal, 60000, belle === 'seule' ? [BEAU] : belle ? [BEAU, VITE] : [VITE, BEAU], 2500)) { n += x.length; const t = Buffer.concat([reste, x]), pair = t.length & ~1; reste = t.subarray(pair); if (pair) morceau(t.subarray(0, pair)); }
+      let reste = Buffer.alloc(0); for await (const x of this.flux(b, signal, 150000, belle === 'seule' ? [BEAU] : belle ? [BEAU, VITE] : [VITE, BEAU], 2500)) { n += x.length; const t = Buffer.concat([reste, x]), pair = t.length & ~1; reste = t.subarray(pair); if (pair) morceau(t.subarray(0, pair)); }
     } catch (e) { if (!signal.aborted) this.rate(e); } finally { if (n) this.compte?.(b.text.length, n / 3 | 0); } return n > 0;
   }
   // de petits mots à elle, gardés sur le disque : ils partent aussitôt, le temps que la vraie réponse arrive

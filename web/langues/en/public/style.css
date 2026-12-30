@@ -102,7 +102,7 @@ input[type=text], textarea.zone, select { background: var(--s1); border: 0; box-
 @media (max-height: 640px) { #heure { display: none; } #raccourcis { margin-top: 14px; } }
 .calme *, .calme *::before, .calme *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }
-.fenetre #barre { -webkit-app-region: drag; padding-right: 150px; } .fenetre #barre :is(button) { -webkit-app-region: no-drag; }
+.fenetre #barre { -webkit-app-region: drag; padding-right: 150px; } .fenetre #barre :is(button) { -webkit-app-region: no-drag; } .fenetre.mac #barre { padding-left: 88px; padding-right: 18px; }
 
 .style::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, var(--f) 4%, transparent 46%); pointer-events: none; } .style > :is(span, i) { z-index: 2; }
 .titre { position: absolute; left: calc(100vw - clamp(400px, 41.4vw, 660px) - clamp(20px, 6vw, 96px)); text-align: left; max-width: min(22vw, calc(clamp(400px, 41.4vw, 660px) + clamp(20px, 6vw, 96px) - 460px)); } .a-droite .titre { left: 76px; } @media (max-width: 860px) { .titre { display: none; } }

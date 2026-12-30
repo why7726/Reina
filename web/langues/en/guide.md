@@ -81,6 +81,14 @@ mots: phone android app mobile tailscale pair code apk exe pc unpair install dev
 - Lost phone: Your devices, Unpair.
 - On the phone, pulling the small handle makes Reina bigger or smaller. From another app, Share then “Show Reina”.
 
+## Models: install one, switch, choose the chip
+mots: model models install download search find hugging face gguf qwen gemma llama npu gpu cpu chip processor card recommended offline without pc no network local
+- On PC: menu, Models. “Find a model” searches Hugging Face and says which ones run well on this PC, are a bit tight or too big. Install downloads it, checks it and starts it. The bin deletes it.
+- “Where it runs”: Automatic, Graphics card, NPU chip or Processor. The NPU works with Intel Core Ultra chips; an AMD Ryzen AI needs FastFlowLM. On the NPU or processor, she talks without tools and can't see images.
+- A small model is faster but less clever: it chats, without tools.
+- On an Android phone: menu, This phone, Models. She suggests the one that fits the phone's memory and tests which chip is fastest by herself (NPU and Adreno on recent Snapdragons, processor everywhere).
+- When the PC doesn't answer, the app switches to the phone's model by itself, even with no network. In that mode: text only, no voice, no tools, no internet. When the PC is back, the “Your PC is back” button returns to it and files the chat with the others.
+
 ## Updates
 mots: update updates version install new news upgrade
 - Settings, App (or “Update” at the top of Settings on the phone): version, check for an update, then “Install”. A dot on the menu means something new. When Reina is published on GitHub, she also checks there on her own; it can be turned off in Settings, App.
@@ -94,7 +102,7 @@ mots: language english french langue anglais français translate switch
 mots: brain model claude opus chatgpt gpt grok gemini openrouter key api online cloud free change
 - Settings, Brain, “Choose”. “Local model”: free and private. Two ways: a GGUF file launched by Reina with llama-server, or a program already open (Ollama, LM Studio, vLLM, llama.cpp) on this PC or another one at home; “Search” finds it on its own. Any model works, and the displayed name can be changed. It needs at least 16,000 tokens of context, 32,000 is better. If it can’t use tools, she can only talk. Otherwise: Claude, ChatGPT, Grok, Gemini or OpenRouter, with their own key, created on the provider’s site then pasted in the page.
 - Gemini and OpenRouter have a free tier with limits. The others are pay-as-you-go; a budget can be set in Usage, where the cost is an estimate.
-- Settings, Brain, Local model, “Let Reina install everything”: she downloads a model that fits the graphics card and starts it (Windows only). It can be paused and resumed. Dictation installs in the same place, or from Settings, Call, “Install dictation”.
+- Settings, Brain, Local model, “Let Reina install everything”: she downloads a model that fits the graphics card and starts it (Windows, Linux, or a Mac with an Apple chip). It can be paused and resumed. Dictation installs in the same place, or from Settings, Call, “Install dictation”.
 - An online brain frees the graphics card: it even works during a game. In exchange, their messages, their notes and what she reads go to that provider. Never the passwords.
 - The Workshop needs a local model. Never ask for their key in the chat: it is only pasted in the page.
 
