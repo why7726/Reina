@@ -1,7 +1,7 @@
 @font-face { font-family: Archivo; src: url(img/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 :root { --fond: #050506; --texte: #f4f3f1; --accent: #f4f3f1; --sur: #09090b; --doux: color-mix(in oklab, var(--texte) 70%, var(--fond)); --trait: color-mix(in oklab, var(--texte) 22%, transparent); --s1: color-mix(in oklab, var(--texte) 7%, var(--fond)); --net: cubic-bezier(.2, .8, .2, 1); --ressort: linear(0, .32 8%, .78 19%, 1.02 30%, 1.07 38%, 1.05 48%, 1 68%, .996 82%, 1); --bord: clamp(20px, 5vw, 84px); }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html { background: var(--fond); scrollbar-width: thin; scrollbar-color: var(--trait) transparent; }
+html { color-scheme: dark; background: var(--fond); scrollbar-width: thin; scrollbar-color: var(--trait) transparent; }
 body { color: var(--texte); font: 400 clamp(17px, 1.25vw, 20px)/1.55 Archivo, system-ui, sans-serif; overflow-x: clip; } html { overflow-x: clip; }
 a { color: inherit; } button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; } ul, ol { list-style: none; } [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--texte); outline-offset: 4px; border-radius: 8px; } ::selection { background: var(--accent); color: var(--sur); }
@@ -53,3 +53,6 @@ h2 { font-weight: 820; font-stretch: 122%; font-size: clamp(38px, 5.3vw, 92px); 
   .deux { flex-direction: column; justify-content: flex-end; align-items: flex-start; } .tel { height: 44svh; align-self: center; border-radius: 26px; padding: 6px; } .ecran { border-radius: 21px; } .deux p { margin-top: 12px; } .past button { padding: 0 14px 0 7px; min-height: 46px; font-size: 15px; } .past { gap: 7px; } #install { align-items: flex-end; min-height: 118svh; padding-top: 46svh; } .os span { font-size: 15px; text-align: right; } .geant { font-size: 13.2vw; } .rien { flex-direction: column; margin: 18px 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; } section.long { height: auto; } .mini { translate: none; } .tel { rotate: none; translate: none; } }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; } }
+/* page du décompte */
+.gh { display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 16px; color: var(--doux); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--trait); } .gh:hover { color: var(--texte); }
