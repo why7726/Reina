@@ -81,6 +81,14 @@ mots: téléphone android appli portable tailscale relier code apk exe pc cours 
 - Téléphone perdu : Tes appareils, Délier.
 - Sur téléphone, tirer la petite poignée agrandit ou réduit Reina. Depuis une autre application, Partager puis « Montrer à Reina ».
 
+## Modèles : en installer, en changer, choisir la puce
+mots: modèle modèles installer télécharger chercher hugging face gguf qwen gemma llama npu gpu cpu puce processeur carte recommandé hors ligne sans pc sans réseau local
+- Sur PC : menu, Modèles. « Trouver un modèle » cherche dans Hugging Face et dit lequel va bien sur ce PC, est un peu juste ou trop gros. Installer le télécharge, le vérifie et le lance. La poubelle l'efface.
+- « Où il tourne » : Automatique, Carte graphique, Puce NPU ou Processeur. La NPU marche avec les puces Intel Core Ultra ; pour une AMD Ryzen AI, il faut FastFlowLM. Sur NPU ou processeur, elle parle sans outils et sans voir les images.
+- Un petit modèle est plus rapide mais moins malin : il discute, sans outils.
+- Sur téléphone Android : menu, Ce téléphone, Modèles. Elle propose celui qui convient à la mémoire du téléphone et teste elle-même la puce la plus rapide (NPU et Adreno sur Snapdragon récents, processeur partout).
+- Quand le PC ne répond pas, l'appli passe toute seule sur le modèle du téléphone, même sans réseau. Dans ce mode : texte seulement, sans voix, sans outils ni internet. Au retour du PC, le bouton « Ton PC est revenu » ramène chez lui et range la discussion avec les autres.
+
 ## Mises à jour
 mots: mise à jour maj version installer nouveauté update
 - Réglages, Application (ou « Mise à jour » en haut des Réglages sur téléphone) : version, « Rechercher une mise à jour », puis « Installer ». Un point sur le menu signale une nouveauté. Quand Reina est publiée sur GitHub, elle y regarde aussi toute seule ; ça se coupe dans Réglages, Application.

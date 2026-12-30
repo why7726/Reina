@@ -19,7 +19,11 @@ Reina est une compagne de bureau gratuite. Elle parle, se souvient de toi, va su
 | 7 Go ou plus | Gemma 4 E4B | 5,2 Go |
 | Le reste | Un modèle en ligne, avec ta propre clé | rien |
 
-Elle marche aussi avec Ollama, LM Studio, vLLM, ou un fichier GGUF que tu as déjà. Sa voix passe par [fish.audio](https://fish.audio), qui a une offre gratuite : crée une clé et colle-la. Avec l’offre gratuite, la voix peut se faire attendre quand il y a du monde : sa réponse s’affiche tout de suite, et le réglage **Voix en appel → Automatique** prend une voix plus rapide au besoin. La dictée tourne entièrement sur ton PC.
+Elle marche aussi avec Ollama, LM Studio, vLLM, ou un fichier GGUF que tu as déjà. La page **Modèles** cherche sur Hugging Face depuis l’appli, te dit lesquels vont sur ton PC, puis télécharge, vérifie et lance celui que tu prends. Tu choisis où elle tourne : carte graphique (NVIDIA, AMD ou Intel), processeur, ou puce NPU Intel ou AMD. Le mode NPU est **tout neuf et très peu testé**, dis-moi ce que ça donne.
+
+Sur Android, l’appli sait aussi faire tourner un petit modèle toute seule : PC éteint, même sans réseau, elle continue de discuter (sans internet, sans fichiers et sans voix). Les discussions rejoignent les autres quand ton PC revient. La puce graphique et le NPU Snapdragon y sont **encore en test**.
+
+Sa voix passe par [fish.audio](https://fish.audio), qui a une offre gratuite : crée une clé et colle-la. Avec l’offre gratuite, la voix peut se faire attendre quand il y a du monde : sa réponse s’affiche tout de suite, et le réglage **Voix en appel → Automatique** prend une voix plus rapide au besoin. La dictée tourne entièrement sur ton PC.
 
 Avec une grosse carte graphique, sa voix en appel peut aussi être fabriquée sur ton PC, sans compte : **Réglages → Appel → Sa voix sur ta carte graphique**. Il faut environ 2,5 Go de mémoire graphique libre en plus de son cerveau. C’est testé sur NVIDIA ; sur AMD et Intel, c’est **encore en test**, alors dis-moi ce que ça donne.
 
