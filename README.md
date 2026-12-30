@@ -36,13 +36,7 @@ Reina is a free desktop companion. She talks, remembers you, browses the web, ha
 | 7 GB or more | Gemma 4 E4B | 5.2 GB |
 | Anything else | An online model, with your own key | nothing |
 
-Gemini and OpenRouter offer free keys with limits. Claude, ChatGPT and Grok bill you directly for what you use, and you can set a spending limit in Reina. She also works with Ollama, LM Studio, vLLM, or any GGUF file you already have.
-
-The **Models** page searches Hugging Face from inside the app, tells you which models suit your PC, then downloads, checks and starts the one you pick. You choose where she runs: graphics card (NVIDIA, AMD or Intel), processor, or the NPU of an Intel or AMD chip. The NPU mode is **new and barely tested**, so tell me how it goes. Bigger models are noticeably better at using her tools.
-
-### On your phone, without your PC
-
-The Android app can also run a small model by itself. Open **Models** on the phone, install the one it recommends, and she keeps chatting when your PC is off, even with no network. She only chats there: no web, no files, no voice. When your PC is back, those chats join the others. It can use the processor, the graphics chip or a Snapdragon NPU; the last two are **still in testing**.
+Gemini and OpenRouter offer free keys with limits. Claude, ChatGPT and Grok bill you directly for what you use, and you can set a spending limit in Reina. She also works with Ollama, LM Studio, vLLM, or any GGUF file you already have. Bigger models are noticeably better at using her tools.
 
 ### Her voice, her ears and her eyes
 

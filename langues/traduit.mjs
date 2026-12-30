@@ -16,5 +16,5 @@ function guillemet(s, a) { if (cache.s !== s) { cache.s = s; cache.l = []; const
 for (const [f, l] of Object.entries(STYLES)) { let s = fs.readFileSync(RACINE + '/' + f, 'utf8'); for (const [a, b] of l) { if (!s.includes(a)) throw new Error(f + ' : ' + a); s = s.replaceAll(a, b); } fs.writeFileSync(SORTIE + '/' + f.replace(/^web\//, ''), s); }
 for (const x of ['guide.md']) { const e = RACINE + '/langues/en-' + x; if (fs.existsSync(e)) fs.copyFileSync(e, SORTIE + '/' + x); }
 console.log(`anglais : ${n} textes, ${manque.length} sans traduction, ${Object.keys(D).filter(k => !vus.has(k)).length} inutilisés`);
-if (process.argv.includes('--manque')) for (const [f, t] of manque) console.log(f + ' | ' + t.replace(/\n/g, '⏎'));
+if (process.argv.includes('--manque')) for (const [f, t] of manque) console.log(f + ' | ' + t.slice(0, 160).replace(/\n/g, '⏎'));
 if (process.argv.includes('--inutile')) for (const k of Object.keys(D)) if (!vus.has(k)) console.log('- ' + k.slice(0, 100));

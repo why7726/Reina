@@ -110,10 +110,10 @@ public final class Principale extends Activity {
 
   private void recule() { if (w != null) w.evaluateJavascript("!!window.recule?.()", v -> { if (!"true".equals(v)) moveTaskToBack(true); }); }
   @SuppressWarnings("deprecation") @Override public void onBackPressed() { recule(); }
-  @Override protected void onStart() { super.onStart(); visible = Fil.ouverte = true; Cerveau.de(this).avant(); Cerveau.de(this).ecoute = e -> js("window.cerveau?.(" + e + ")"); Avis.lus(this); js("window.dispatchEvent(new Event('revient'))"); }
-  @Override protected void onStop() { super.onStop(); visible = Fil.ouverte = false; Cerveau.de(this).arriere(); }
+  @Override protected void onStart() { super.onStart(); visible = Fil.ouverte = true; Avis.lus(this); js("window.dispatchEvent(new Event('revient'))"); }
+  @Override protected void onStop() { super.onStop(); visible = Fil.ouverte = false; }
   @Override protected void onResume() { super.onResume(); Maj.revient(this); }
-  @Override protected void onDestroy() { super.onDestroy(); if (isFinishing()) Cerveau.de(this).dors(); Cerveau.de(this).ecoute = null; Veille.regle(this, null); if (w != null) { w.destroy(); w = null; } if (pont != null) pont.ferme(); fond.shutdown(); }
+  @Override protected void onDestroy() { super.onDestroy(); Veille.regle(this, null); if (w != null) { w.destroy(); w = null; } if (pont != null) pont.ferme(); fond.shutdown(); }
   @Override public void onRequestPermissionsResult(int n, String[] p, int[] r) { if (n == 1 && micro != null) { if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) micro.grant(SON); else micro.deny(); micro = null; }
     if (n == 4) { boolean oui = r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED; if (camera != null) { if (oui) camera.grant(VUE); else camera.deny(); camera = null; }
       if (apres != null) { WebChromeClient.FileChooserParams p2 = apres; ValueCallback<Uri[]> k = choix; apres = null; choix = null; if (oui && k != null) choisit(k, p2); else if (k != null) k.onReceiveValue(null); } } }
@@ -147,14 +147,6 @@ public final class Principale extends Activity {
     @JavascriptInterface public void pret() { main.post(() -> { prete = true; if (w != null) w.invalidate(); }); }
     /** Le pont sait recevoir la réponse d'un service après sa connexion dans le navigateur. */
     @JavascriptInterface public boolean retour() { return true; }
-    /** Le modèle installé dans le téléphone : son état, l'installation, la puce, le réveil. */
-    @JavascriptInterface public String cerveau() { Cerveau c = Cerveau.de(Principale.this); c.retrouve(); return c.etat(); }
-    @JavascriptInterface public boolean cerveauPret() { return Cerveau.de(Principale.this).pret(); }
-    @JavascriptInterface public void cerveauFait(String q, String x) { Cerveau c = Cerveau.de(Principale.this); switch (q) { case "prends": c.prends(x); break; case "pause": c.pause(); break; case "reprends": c.reprends(); break; case "annule": c.annule(); break; case "jette": c.jette(x); break; case "puce": c.choisit(x); break; case "reveille": c.reveille(x); break; case "dors": c.dors(); break; default: } }
-    @JavascriptInterface public String diagnosticMoteur() { return Cerveau.de(Principale.this).diagnostic(); }
-    @JavascriptInterface public String lis(String n) { return n.matches("[a-z]{1,12}") ? Cerveau.de(Principale.this).lis(n) : ""; }
-    @JavascriptInterface public void ecris(String n, String x) { if (n.matches("[a-z]{1,12}") && x.length() < 3000000) Cerveau.de(Principale.this).ecris(n, x); }
-    @JavascriptInterface public boolean relie() { return pont.relie(); }
     @JavascriptInterface public String marges() { return marges; }
     @JavascriptInterface public String attend() { String a = attente; attente = null; return a == null ? "" : a; }
     @JavascriptInterface public String nom() { return Pont.nom(); }

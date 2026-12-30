@@ -49,8 +49,5 @@ final class Mot {
     EN.put("Oui", "Yes");
     EN.put("Non", "No");
     EN.put("Toujours", "Always");
-    EN.put("J’installe un modèle", "Installing a model");
-    EN.put("C’est prêt. On peut parler, même sans réseau.", "It’s ready. We can talk, even with no network.");
-    EN.put("Ce modèle n’a pas démarré. Il est peut-être trop gros pour ton téléphone : essaie un plus petit.", "This model didn’t start. It may be too big for your phone: try a smaller one.");
   }
 }

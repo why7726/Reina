@@ -62,7 +62,7 @@ final class Pont {
     ByteArrayOutputStream b = new ByteArrayOutputStream(); if (corps != null) { pompe(corps, b); corps.close(); }
     o.write(octets("HTTP/1.1 " + code + " R\r\nContent-Type: " + type + "\r\nContent-Length: " + b.size() + "\r\nCache-Control: " + (code != 200 || type.startsWith("text/html") ? "no-store" : "max-age=600") + "\r\nX-Content-Type-Options: nosniff\r\nConnection: close\r\n\r\n")); b.writeTo(o); o.flush();
   }
-  private static String type(String f) { return f.endsWith(".html") ? "text/html; charset=utf-8" : f.endsWith(".webp") ? "image/webp" : f.endsWith(".woff2") ? "font/woff2" : f.endsWith(".js") ? "text/javascript; charset=utf-8" : f.endsWith(".css") ? "text/css; charset=utf-8" : "application/octet-stream"; }
+  private static String type(String f) { return f.endsWith(".html") ? "text/html; charset=utf-8" : f.endsWith(".webp") ? "image/webp" : f.endsWith(".woff2") ? "font/woff2" : "application/octet-stream"; }
 
   private void sert(Socket c) {
     Socket s = null;
@@ -74,7 +74,7 @@ final class Pont {
       for (int i = 1; i < l.length; i++) {
         int k = l[i].indexOf(':'); if (k < 1) continue; String n = l[i].substring(0, k).trim().toLowerCase(Locale.ROOT), v = l[i].substring(k + 1).trim();
         if (n.equals("cookie")) { cookie = v; continue; }
-        if (n.equals("host") || n.equals("connection") || n.equals("x-reina-appareil") || n.equals("authorization")) continue;
+        if (n.equals("host") || n.equals("connection") || n.equals("x-reina-appareil")) continue;
         if (n.equals("upgrade")) monte = true; if (n.equals("accept")) accepte = v;
         h.append(l[i]).append("\r\n");
       }
@@ -83,15 +83,8 @@ final class Pont {
       boolean retour = un[0].equals("GET") && chemin.startsWith("/callback?") && chemin.contains("state=");
       if (!ami && !retour) { dit(out, 403, "text/plain", null); return; }
       if (chemin.startsWith("/_local/")) { local(chemin.substring(8).split("\\?")[0], out); return; }
-      if (chemin.equals("/_moteur/chat") && un[0].equals("POST")) { // le modèle du téléphone : même garde à l'entrée, et sa propre clé
-        Cerveau k = Cerveau.de(ctx); int o = k.port; if (o == 0) { dit(out, 503, "application/json; charset=utf-8", new ByteArrayInputStream("{\"erreur\":\"dort\"}".getBytes(StandardCharsets.UTF_8))); return; }
-        s = new Socket(); s.setTcpNoDelay(true); s.connect(new InetSocketAddress(InetAddress.getByAddress(new byte[]{127, 0, 0, 1}), o), 3000);
-        String t = h.toString(); t = "POST /v1/chat/completions HTTP/1.1" + t.substring(t.indexOf("\r\n")) + "Host: moteur\r\nAuthorization: Bearer " + k.cle + "\r\nConnection: close\r\n\r\n"; final Socket m = s; final OutputStream mo = s.getOutputStream(); mo.write(octets(t)); mo.flush();
-        fils.execute(() -> { try { pompe(in, mo); } catch (IOException ignore) { } try { m.close(); } catch (IOException ignore) { } }); // la page s'en va : le modèle s'arrête d'écrire
-        pompe(s.getInputStream(), out); return;
-      }
       boolean page = chemin.split("\\?")[0].equals("/") && accepte.contains("text/html");
-      try { s = joint(p.getString("hote", ""), page && Cerveau.de(ctx).pret() ? 3500 : 6000); } catch (IOException e) {
+      try { s = joint(p.getString("hote", ""), 6000); } catch (IOException e) {
         if (page) dit(out, 200, "text/html; charset=utf-8", ctx.getAssets().open("local/absente.html"));
         else dit(out, 503, "application/json; charset=utf-8", new ByteArrayInputStream(("{\"erreur\":\"" + Mot.t("Ton PC ne répond pas.") + "\"}").getBytes(StandardCharsets.UTF_8)));
         return;

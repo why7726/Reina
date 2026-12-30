@@ -81,14 +81,6 @@ mots: phone android app mobile tailscale pair code apk exe pc unpair install dev
 - Lost phone: Your devices, Unpair.
 - On the phone, pulling the small handle makes Reina bigger or smaller. From another app, Share then “Show Reina”.
 
-## Models: install one, switch, choose the chip
-mots: model models install download search find hugging face gguf qwen gemma llama npu gpu cpu chip processor card recommended offline without pc no network local
-- On PC: menu, Models. “Find a model” searches Hugging Face and says which ones run well on this PC, are a bit tight or too big. Install downloads it, checks it and starts it. The bin deletes it.
-- “Where it runs”: Automatic, Graphics card, NPU chip or Processor. The NPU works with Intel Core Ultra chips; an AMD Ryzen AI needs FastFlowLM. On the NPU or processor, she talks without tools and can't see images.
-- A small model is faster but less clever: it chats, without tools.
-- On an Android phone: menu, This phone, Models. She suggests the one that fits the phone's memory and tests which chip is fastest by herself (NPU and Adreno on recent Snapdragons, processor everywhere).
-- When the PC doesn't answer, the app switches to the phone's model by itself, even with no network. In that mode: text only, no voice, no tools, no internet. When the PC is back, the “Your PC is back” button returns to it and files the chat with the others.
-
 ## Updates
 mots: update updates version install new news upgrade
 - Settings, App (or “Update” at the top of Settings on the phone): version, check for an update, then “Install”. A dot on the menu means something new. When Reina is published on GitHub, she also checks there on her own; it can be turned off in Settings, App.
