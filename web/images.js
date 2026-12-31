@@ -12,7 +12,8 @@ const FAMILLES = [
   { id: 'zimage', nom: 'Z-Image Turbo', re: /z[_-]?image[_-]?turbo/i, clip: [/qwen_?3_4b/i], type: 'lumina2', vae: /^(.*[\\/])?ae\.|flux1?[_-]?vae/i, pas: 8, cfg: 1, ech: 'res_multistep', shift: 3 },
   { id: 'qwen', nom: 'Qwen-Image rapide', re: /qwen[_-]image(?![_-]?(edit|2|layered))/i, clip: [/qwen_?2\.?5_vl_7b/i], type: 'qwen_image', vae: /qwen_image_vae/i, lora: /qwen-image-lightning-4steps/i, pas: 4, lent: 20, cfg: 1, cfgLent: 2.5, ech: 'euler', shift: 3.1 },
   { id: 'schnell', nom: 'Flux schnell', re: /flux1?[_-]?schnell/i, clip: [/clip_l/i, /t5xxl/i], type: 'flux', vae: /^(.*[\\/])?ae\./i, pas: 4, cfg: 1, ech: 'euler' },
-  { id: 'flux', nom: 'Flux dev', re: /flux1?[_-]?(dev|krea)/i, clip: [/clip_l/i, /t5xxl/i], type: 'flux', vae: /^(.*[\\/])?ae\./i, pas: 20, cfg: 1, guide: 3.5, ech: 'euler' }];
+  { id: 'krea', nom: 'Flux Krea', re: /flux1?[_-]?krea/i, clip: [/clip_l/i, /t5xxl/i], type: 'flux', vae: /^(.*[\\/])?ae\./i, pas: 20, cfg: 1, guide: 3.5, ech: 'euler' },
+  { id: 'flux', nom: 'Flux dev', re: /flux1?[_-]?dev/i, clip: [/clip_l/i, /t5xxl/i], type: 'flux', vae: /^(.*[\\/])?ae\./i, pas: 20, cfg: 1, guide: 3.5, ech: 'euler' }];
 const PAS_IMAGE = /hunyuan|ltx|wan2|video|svd|trellis|audio|upscale|inpaint|refiner|stage_[bc]|3d/i;
 
 class Images {
@@ -33,10 +34,12 @@ class Images {
     for (let i = 0; i < 180; i++) { if (signal?.aborted) { this.arrete(); throw new Error('arrêté'); } if (mort) throw new Error('ComfyUI n’a pas démarré. Le détail est dans ' + j); if (await this.sonde()) return; await dort(1000); } this.arrete(); throw new Error('ComfyUI met trop de temps à démarrer.'); }
   arrete() { clearTimeout(this.veille); const p = this.p; this.p = null; this.url = ''; if (p) p.kill(); }
 
+  // les fichiers rangés sur le disque, pour montrer la liste sans ouvrir ComfyUI
+  _range(I) { const lit = (...n) => { const v = new Set(); for (const m of [path.join(I.ou, 'models'), ...I.modeles]) for (const k of n) { const b = path.join(m, k), va = (q, p) => { let l; try { l = fs.readdirSync(path.join(b, q), { withFileTypes: true }); } catch { return; } for (const e of l) { const r = path.join(q, e.name); if (e.isDirectory()) { if (p < 4) va(r, p + 1); } else if (/\.(safetensors|sft|ckpt|pt)$/i.test(e.name)) v.add(r); } }; va('', 0); } return [...v].sort(); }; return [{ unet_name: lit('diffusion_models', 'unet') }, { clip_name: lit('text_encoders', 'clip') }, { vae_name: lit('vae') }, { lora_name: lit('loras') }, { ckpt_name: lit('checkpoints') }]; }
   // ce qui est installé et sait dessiner
-  async modeles() {
+  async modeles(I) {
     const o = async n => { try { const j = await (await fetch(`${this.url}/object_info/${n}`, { signal: AbortSignal.timeout(20000) })).json(), i = j[n]?.input?.required || {}; return Object.fromEntries(Object.entries(i).map(([k, v]) => [k, Array.isArray(v[0]) ? v[0] : v[1]?.options || []])); } catch { return {}; } };
-    const [u, c, v, l, k] = await Promise.all(['UNETLoader', 'CLIPLoader', 'VAELoader', 'LoraLoaderModelOnly', 'CheckpointLoaderSimple'].map(o)), R = [];
+    const [u, c, v, l, k] = I ? this._range(I) : await Promise.all(['UNETLoader', 'CLIPLoader', 'VAELoader', 'LoraLoaderModelOnly', 'CheckpointLoaderSimple'].map(o)), R = [];
     for (const F of FAMILLES) { const m = (u.unet_name || []).find(x => F.re.test(x)), cl = F.clip.map(re => (c.clip_name || []).find(x => re.test(x))), va = (v.vae_name || []).find(x => F.vae.test(x)), lo = F.lora && (l.lora_name || []).find(x => F.lora.test(x)); if (m && va && cl.every(Boolean)) R.push({ id: F.id, nom: F.nom, F, m, cl, va, lo }); }
     for (const m of (k.ckpt_name || []).filter(x => !PAS_IMAGE.test(x)).slice(0, 40)) R.push({ id: 'ck:' + m, nom: path.basename(m.replace(/\\/g, '/')).replace(/\.\w+$/, '').replace(/[_-]+/g, ' '), ck: m }); this.recettes = R; return R; }
   recette() { return this.recettes.find(r => r.id === this.c.modele) || this.recettes[0]; }
@@ -63,7 +66,7 @@ class Images {
     if (vision && M.voit) { dit('Je regarde le résultat'); try { const v = await M.pense('Tu vérifies une image avant de la montrer à un public qui peut avoir moins de 18 ans. choquant : vrai si on y voit de la nudité, une pose ou une tenue sexualisée, ou du gore. ecart : ce qui ne correspond pas à la demande ou qui est mal dessiné (mains, texte illisible…), en quelques mots, ou vide.', [{ type: 'text', text: 'La demande : ' + prompt }, { type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + im.jpg.toString('base64') } }], { type: 'object', properties: { choquant: { type: 'boolean' }, ecart: { type: 'string' } }, required: ['choquant', 'ecart'], additionalProperties: false }, signal); if (v.choquant) return { non: true }; im.ecart = String(v.ecart || '').slice(0, 300); } catch (x) { if (signal?.aborted) throw x; this.log('dessin : pas relu, ' + x.message); } }
     return im; }
 
-  async etat() { const u = await this.sonde(); if (u) await this.modeles(); const I = this.installation(); return { ouvert: !!u, installe: !!I, ou: I?.ou || '', modeles: this.recettes.map(({ id, nom }) => ({ id, nom })), modele: this.recette()?.id || this.c.modele || '', duree: this.c.duree || 0, boite: !!process.env.REINA_BOITE, dossier: this.c.dossier || '', rangements: I?.modeles || this.c.modeles || [] }; }
+  async etat() { const u = await this.sonde(); const I = this.installation(); if (u) await this.modeles(); else if (I) await this.modeles(I); else this.recettes = []; return { ouvert: !!u, installe: !!I, ou: I?.ou || '', modeles: this.recettes.map(({ id, nom }) => ({ id, nom })), modele: this.recette()?.id || this.c.modele || '', duree: this.c.duree || 0, boite: !!process.env.REINA_BOITE, dossier: this.c.dossier || '', rangements: I?.modeles || this.c.modeles || [] }; }
   pret() { return !!(this.url || this.c.url || this.installation()); }
   regle(b) { for (const k of ['dossier', 'modele']) if (typeof b[k] === 'string') this.c[k] = b[k].slice(0, 400); if (typeof b.rangement === 'string' && path.isAbsolute(b.rangement) && fs.existsSync(b.rangement)) this.c.modeles = [...new Set([...(this.c.modeles || []), b.rangement])].slice(-6); if (typeof b.url === 'string') { if (b.url && !/^http:\/\/(127\.0\.0\.1|localhost):\d{2,5}$/.test(b.url)) throw new Error('Une adresse de ce PC, comme http://127.0.0.1:8188'); this.c.url = b.url; } this.instVu = 0; this.garde(); } }
 module.exports = { Images, refuse, FORMATS };
