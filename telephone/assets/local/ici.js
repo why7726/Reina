@@ -94,7 +94,7 @@ $('#mod').onclick = async e => { const b = e.target.closest('button'); if (!b) r
   else if (D.f) N.cerveauFait(D.f, ''); else if (D.puce) N.cerveauFait('puce', D.puce); else if (D.use) { N.cerveauFait('reveille', D.use); ferme(); }
   else if (D.jette) { if (!D.sur) { D.sur = 1; b.className = 'b'; b.textContent = T('Vraiment ?'); setTimeout(() => b.isConnected && dessine(), 3500); } else N.cerveauFait('jette', D.jette); }
   else if ('diag' in D) { N.copie(N.diagnosticMoteur()); b.textContent = T('Copié.'); } else if ('ferme' in D) ferme(); };
-function modeles() { texte.blur(); C = JSON.parse(N?.cerveau() || '{}'); $('#mod').hidden = false; N?.barres(false, '#050506'); $('#mod').scrollTop = 0; dessine(); resultats(); vibre('tic'); } function ferme() { $('#mod').hidden = true; N?.barres(true, '#050506'); dis(); } $('#modeles').onclick = modeles;
+function modeles() { texte.blur(); C = JSON.parse(N?.cerveau() || '{}'); $('#mod').hidden = false; N?.barres(false, '#050506'); $('#mod').scrollTop = 0; dessine(); resultats(); vibre('tic'); } function ferme() { if (N?.relie() && location.search.includes('modeles')) return N.accueil(); $('#mod').hidden = true; N?.barres(true, '#050506'); dis(); } $('#modeles').onclick = modeles;
 
 // ------------------------------------------------------------ et le PC ?
 const relie = !!N?.relie(), rentre = () => { vibre('clic'); archive(); N.accueil(); }; window.diagnostic = r => { if (r === 'ok' && passage && !texte.value.trim()) return N.accueil(); $('#retour').hidden = r !== 'ok'; };

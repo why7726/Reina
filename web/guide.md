@@ -60,7 +60,7 @@ mots: connecteur gmail canva drive courses brancher navigateur petit pc site mot
 - Google dit « quota de projets atteint » : prendre un ancien projet sur console.cloud.google.com, y activer les API Gmail, Drive, Docs, Sheets, Slides, Calendar et leurs versions MCP (plus Tasks MCP), remplir Google Auth Platform (Branding, Audience externe avec son adresse en utilisateur test), puis Clients, Créer un client, Application de bureau, cocher « agent basé sur l'IA ». En mode test, Google peut redemander la connexion tous les 7 jours.
 - Menu, Son petit PC : son navigateur à elle, visible en direct. Il peut prendre la main, puis la rendre. Elle y garde ses connexions ; « Tout effacer » l'en déconnecte. Elle voit la page en image, avec un numéro sur chaque bouton, et peut viser un endroit précis : même les faux boutons marchent. Un captcha ou un paiement, c'est toujours lui.
 - Menu, Mots de passe : le coffre, chiffré sur le PC. L'application remplit la page, Reina ne voit jamais un mot de passe et ne paie jamais.
-- Sur téléphone, si le PC ne répond plus et qu'un modèle est installé dans le téléphone, elle continue toute seule dessus, puis revient quand le PC est là.
+- Sur téléphone, si le PC ne répond plus et qu’un modèle est installé dans le téléphone, elle continue toute seule dans la même discussion, sur la même page. Quand le PC revient, tout est rangé au même endroit.
 - Sur téléphone, Connecteurs, Mots de passe et Atelier sont en haut des Réglages.
 
 ## Atelier
@@ -96,7 +96,7 @@ mots: modèle modèles installer télécharger chercher hugging face gguf qwen g
 - « Où il tourne » : Automatique, Carte graphique, Puce NPU ou Processeur. La NPU marche avec les puces Intel Core Ultra ; pour une AMD Ryzen AI, il faut FastFlowLM. Sur NPU ou processeur, elle parle sans outils et sans voir les images.
 - Un petit modèle est plus rapide mais moins malin : il discute, sans outils.
 - Sur téléphone Android : menu, Ce téléphone, Modèles. Elle propose celui qui convient à la mémoire du téléphone et teste elle-même la puce la plus rapide (NPU et Adreno sur Snapdragon récents, processeur partout).
-- Quand le PC ne répond pas, l'appli passe toute seule sur le modèle du téléphone, même sans réseau. Dans ce mode : texte seulement, sans voix, sans outils ni internet. Au retour du PC, le bouton « Ton PC est revenu » ramène chez lui et range la discussion avec les autres.
+- Quand le PC ne répond pas, même sans réseau, l’appli garde la même page et la même discussion : seul le modèle change, et son nom s’affiche en touchant son état en haut. Dans ce mode : texte seulement, sans voix, sans photos, sans outils ni internet. Au retour du PC, rien à faire : la suite est rangée dans la même discussion. Ouverte sans le PC, l’appli montre les discussions déjà vues sur ce téléphone.
 
 ## Mises à jour
 mots: mise à jour maj version installer nouveauté update

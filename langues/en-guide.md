@@ -59,7 +59,7 @@ mots: connector gmail canva drive shopping connect browser little pc website pas
 - The very first time with Google, they need to create a free key on Google’s page (two or three minutes): the small window guides them. Then Gmail, Drive, Calendar, Docs, Sheets, Slides and Tasks all work. One connection covers them all. The client ID ends in .apps.googleusercontent.com: it is neither the project ID nor the project number.
 - Google says “project quota reached”: pick an old project on console.cloud.google.com, enable the Gmail, Drive, Docs, Sheets, Slides and Calendar APIs and their MCP versions (plus Tasks MCP), fill in Google Auth Platform (Branding, External audience with their address as a test user), then Clients, Create client, Desktop app, tick “AI-powered agent”. In test mode, Google may ask them to sign in again every 7 days.
 - Menu, Her little PC: her own browser, visible live. They can take over, then hand it back. She keeps her logins there; “Erase everything” logs her out. She sees the page as an image, with a number on every button, and can aim at an exact spot: even fake buttons work. Captchas and payments are always theirs to do.
-- On the phone, if the PC stops answering and a model is installed on the phone, she carries on there by herself, then comes back when the PC does.
+- On the phone, if the PC stops answering and a model is installed on the phone, she carries on by herself in the same chat, on the same page. When the PC comes back, everything is put in the same place.
 - Menu, Passwords: the vault, encrypted on the PC. The app fills in the page, Reina never sees a password and never pays.
 - On the phone, Connectors, Passwords and Workshop are at the top of Settings.
 
@@ -96,7 +96,7 @@ mots: model models install download search find hugging face gguf qwen gemma lla
 - “Where it runs”: Automatic, Graphics card, NPU chip or Processor. The NPU works with Intel Core Ultra chips; an AMD Ryzen AI needs FastFlowLM. On the NPU or processor, she talks without tools and can't see images.
 - A small model is faster but less clever: it chats, without tools.
 - On an Android phone: menu, This phone, Models. She suggests the one that fits the phone's memory and tests which chip is fastest by herself (NPU and Adreno on recent Snapdragons, processor everywhere).
-- When the PC doesn't answer, the app switches to the phone's model by itself, even with no network. In that mode: text only, no voice, no tools, no internet. When the PC is back, the “Your PC is back” button returns to it and files the chat with the others.
+- When the PC doesn’t answer, even with no network, the app keeps the same page and the same chat: only the model changes, and tapping her state at the top shows its name. In this mode: text only, no voice, no photos, no tools or internet. When the PC is back, there’s nothing to do: the rest is saved in the same chat. Opened without the PC, the app shows the chats already seen on that phone.
 
 ## Updates
 mots: update updates version install new news upgrade

@@ -1858,5 +1858,14 @@
  "Elle peut dessiner": "She can draw",
  "Ses dessins": "Her drawings",
  "raconte maintenant chaque étape à voix haute, une phrase courte par étape, dans l’ordre : elles s’affichent pendant que tu parles": "now walk through each step out loud, one short sentence per step, in order: they appear while you speak",
- "Les dessins ne marchent pas encore sur la version NAS.": "Drawings don’t work on the NAS version yet."
+ "Les dessins ne marchent pas encore sur la version NAS.": "Drawings don’t work on the NAS version yet.",
+ "Pour les appels, il me faut ton PC. À l’écrit, je suis là.": "For calls, I need your PC. In writing, I’m right here.",
+ "Pour les photos et les fichiers, il me faut ton PC.": "For photos and files, I need your PC.",
+ "Je me réveille dans ton téléphone": "Waking up inside your phone",
+ "Ton PC ne répond pas, mais je suis là, dans ton téléphone.": "Your PC isn’t answering, but I’m here, inside your phone.",
+ "Je ne capte plus ton PC. Je continue depuis ton téléphone.": "I lost your PC. I’ll keep going from your phone.",
+ "Ton PC est revenu, on continue.": "Your PC is back, let’s keep going.",
+ "Je suis dans ton téléphone": "I’m inside your phone",
+ "me fait parler, sans ton PC. Dès qu’il revient, je range tout dans la même discussion.": "is doing the talking, without your PC. As soon as it’s back, I’ll put everything in the same chat.",
+ "Je me suis perdue. Réessaie.": "I lost my train of thought. Try again."
 }

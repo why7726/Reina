@@ -24,11 +24,11 @@ final class Pont {
   interface Partages { Rep donne(int n) throws IOException; }
 
   final String secret; final int port;
-  private final ServerSocket ecoute; private final Context ctx; private final SharedPreferences p; private final Partages partages;
+  private final ServerSocket ecoute; private final Context ctx; private final SharedPreferences p; private final Partages partages; private final Copie copie; private volatile long absent; // le PC vient de ne pas répondre : inutile d'attendre encore à chaque morceau de la page
   private final ExecutorService fils = Executors.newCachedThreadPool(r -> { Thread t = new Thread(r, "pont"); t.setDaemon(true); return t; });
 
   Pont(Context c, Partages x) throws IOException {
-    ctx = c.getApplicationContext(); partages = x; p = ctx.getSharedPreferences("lien", 0);
+    ctx = c.getApplicationContext(); partages = x; p = ctx.getSharedPreferences("lien", 0); copie = new Copie(ctx.getFilesDir());
     byte[] b = new byte[24]; new SecureRandom().nextBytes(b); StringBuilder s = new StringBuilder(); for (byte q : b) s.append(String.format("%02x", q)); secret = s.toString();
     ServerSocket e = null;
     for (int n = 8799; n < 8810 && e == null; n++) try { ServerSocket t = new ServerSocket(); t.setReuseAddress(true); t.bind(new InetSocketAddress(InetAddress.getByAddress(new byte[]{127, 0, 0, 1}), n), 64); e = t; } catch (IOException ignore) { }
@@ -70,11 +70,11 @@ final class Pont {
       c.setTcpNoDelay(true); InputStream in = new BufferedInputStream(c.getInputStream(), 32768); OutputStream out = c.getOutputStream();
       byte[] b = tete(in); if (b == null) return;
       String[] l = new String(b, StandardCharsets.ISO_8859_1).split("\r\n"), un = l[0].split(" "); if (un.length < 3) return;
-      String chemin = un[1], cookie = "", accepte = ""; boolean monte = false; StringBuilder h = new StringBuilder(l[0]).append("\r\n");
+      String chemin = un[1], cookie = "", accepte = ""; boolean monte = false; final boolean garde = Copie.garde(un[0], chemin), aCopie = garde && copie.a(chemin); StringBuilder h = new StringBuilder(l[0]).append("\r\n");
       for (int i = 1; i < l.length; i++) {
         int k = l[i].indexOf(':'); if (k < 1) continue; String n = l[i].substring(0, k).trim().toLowerCase(Locale.ROOT), v = l[i].substring(k + 1).trim();
         if (n.equals("cookie")) { cookie = v; continue; }
-        if (n.equals("host") || n.equals("connection") || n.equals("x-reina-appareil") || n.equals("authorization")) continue;
+        if (n.equals("host") || n.equals("connection") || n.equals("x-reina-appareil") || n.equals("authorization") || n.equals("if-none-match") && garde && !aCopie) continue;
         if (n.equals("upgrade")) monte = true; if (n.equals("accept")) accepte = v;
         h.append(l[i]).append("\r\n");
       }
@@ -91,7 +91,11 @@ final class Pont {
         pompe(s.getInputStream(), out); return;
       }
       boolean page = chemin.split("\\?")[0].equals("/") && accepte.contains("text/html");
-      try { s = joint(p.getString("hote", ""), page && Cerveau.de(ctx).pret() ? 3500 : 6000); } catch (IOException e) {
+      boolean seule = Cerveau.de(ctx).pret(), sonde = monte || page || chemin.equals("/api/telephone");
+      try { if (!sonde && seule && android.os.SystemClock.elapsedRealtime() < absent) throw new IOException("absent"); s = joint(p.getString("hote", ""), page && seule ? 3500 : 6000); absent = 0; } catch (IOException e) {
+        if (sonde || absent == 0) absent = android.os.SystemClock.elapsedRealtime() + 6000;
+        // un modèle vit ici : la même page s'ouvre, avec les discussions déjà vues, et elle répond toute seule
+        byte[] b2 = seule && garde ? copie.lis(chemin) : null; if (b2 != null) { out.write(b2); out.flush(); return; }
         if (page) dit(out, 200, "text/html; charset=utf-8", ctx.getAssets().open("local/absente.html"));
         else dit(out, 503, "application/json; charset=utf-8", new ByteArrayInputStream(("{\"erreur\":\"" + Mot.t("Ton PC ne répond pas.") + "\"}").getBytes(StandardCharsets.UTF_8)));
         return;
@@ -99,7 +103,7 @@ final class Pont {
       h.append("Host: reina\r\nX-Reina-Appareil: ").append(p.getString("cle", "")).append("\r\nConnection: ").append(monte ? "Upgrade" : "close").append("\r\n\r\n");
       final Socket v = s; final OutputStream vo = s.getOutputStream(); vo.write(octets(h.toString())); vo.flush();
       fils.execute(() -> { try { pompe(in, vo); } catch (IOException ignore) { } try { v.shutdownOutput(); } catch (IOException ignore) { } });
-      pompe(s.getInputStream(), out);
+      if (garde) copie.suit(chemin, s.getInputStream(), out); else pompe(s.getInputStream(), out);
     } catch (Exception ignore) { } finally {
       try { c.close(); } catch (IOException ignore) { }
       if (s != null) try { s.close(); } catch (IOException ignore) { }
@@ -122,7 +126,7 @@ final class Pont {
       InputStream in = new BufferedInputStream(s.getInputStream()); if (tete(in) == null) return Mot.t("Ton PC a coupé la liaison. Réessaie.");
       ByteArrayOutputStream r = new ByteArrayOutputStream(); pompe(in, r); String x = r.toString("UTF-8"); int a = x.indexOf('{'), z = x.lastIndexOf('}'); if (a < 0) return Mot.t("Reina n’est pas à jour sur ton PC.");
       JSONObject k = new JSONObject(x.substring(a, z + 1)); if (!k.has("cle")) return k.optString("erreur", Mot.t("Le code n’a pas marché."));
-      c.getSharedPreferences("lien", 0).edit().putString("hote", hote).putString("cle", k.getString("cle")).commit(); return null;
+      c.getSharedPreferences("lien", 0).edit().putString("hote", hote).putString("cle", k.getString("cle")).commit(); new Copie(c.getFilesDir()).vide(); return null;
     } catch (IOException e) { return Mot.t("Reina ne répond pas. Vérifie qu’elle est ouverte, et que tu es sur le même Wi-Fi ou que Tailscale est allumé."); } catch (JSONException e) { return Mot.t("Réponse inattendue du PC."); }
   }
 

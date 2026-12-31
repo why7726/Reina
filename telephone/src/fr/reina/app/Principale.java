@@ -208,7 +208,7 @@ public final class Principale extends Activity {
     @JavascriptInterface public int code() { return Maj.code(Principale.this); }
     @JavascriptInterface public void installe(String somme) { fond.execute(() -> Maj.lance(Principale.this, somme, (e, x) -> js("window.majEtat?.('" + e + "'," + x + ")"))); }
     @JavascriptInterface public void associe(String hote, String code) { fond.execute(() -> { String r = Pont.associe(Principale.this, hote, code); js("window.associe?.(" + (r == null ? "null" : JSONObject.quote(r)) + ")"); }); }
-    @JavascriptInterface public void oublie() { getSharedPreferences("lien", 0).edit().remove("cle").remove("avisN").commit(); Avis.pose(Principale.this, "[]"); Fil.regle(Principale.this, false); main.post(Principale.this::charge); }
+    @JavascriptInterface public void oublie() { getSharedPreferences("lien", 0).edit().remove("cle").remove("avisN").commit(); new Copie(getFilesDir()).vide(); Avis.pose(Principale.this, "[]"); Fil.regle(Principale.this, false); main.post(Principale.this::charge); }
     @JavascriptInterface public void accueil() { main.post(Principale.this::charge); }
     /** Pour dire précisément ce qui coince : ok, internet, tailscale ou pc. */
     @SuppressWarnings("deprecation") @JavascriptInterface public void diagnostic() { fond.execute(() -> {
