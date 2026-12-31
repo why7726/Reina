@@ -33,6 +33,14 @@ mots: call calling phone speak talk voice microphone hang up subtitles hear inte
 - She can’t hear them: check the microphone permission, then Settings, Call, Microphone and Sensitivity. She cuts them off too fast: raise the wait before answering. She hears herself: turn off “You can interrupt her”.
 - Her voice goes through fish.audio, their own voice stays on the PC.
 
+## Homework, cards and drawings
+mots: homework exercise math geometry pythagoras thales curve function graph chart quiz card true false revision study drawing draw image picture illustration comfyui wallpaper
+- Homework: take a picture of the exercise (paperclip, paste, or Camera on a call). Buttons offer: Let's do it together, Explain it, Quiz me, Check my answers. She goes one step at a time.
+- Cards: she shows them in the chat, or on screen during a call. Curves to zoom with sliders, calculation steps, true or false, quizzes, flash cards to flip, charts. Just ask her.
+- Animated geometry: Pythagoras, Thales, sum of angles, area of a triangle, area of a circle, unit circle, or a figure of her own. Play, pause, previous or next step, and sliders to change the lengths.
+- She can get math wrong, especially with a small model: check an important result.
+- Drawings: ask her for a picture. It needs ComfyUI (free) with an image model, the easiest being Z-Image Turbo, and a good graphics card. Settings, Her drawings: status, model, folders. Her model sleeps for one to three minutes while she draws, then she looks at the result. Under the picture: Save, Another version. Nothing leaves the PC. No nudity, no gore, no real person. Not available on the NAS version.
+
 ## Memory and skills
 mots: memory remember forget erase delete skill notebook journal diary
 - Menu, Her memory (“Memory” on the phone’s home screen): You, Her notebook, Her skills, Her journal. Everything can be read, added to and erased. They can also tell her “remember that…” or “forget that…”.

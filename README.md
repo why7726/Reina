@@ -10,6 +10,8 @@ Reina is a free desktop companion. She talks, remembers you, browses the web, ha
 
 - **Talks with you**, in writing or on a call. She has moods, reacts to what you say, and holds a grudge for about four seconds.
 - **Remembers.** What you tell her about yourself is kept in plain files on your PC. You can read and delete every line.
+- **Helps with homework.** Show her a photo, or point the camera at it during a call. She works through it with you and puts moving figures, curves and quizzes on screen.
+- **Draws.** Ask for a picture and your graphics card makes it, through [ComfyUI](https://www.comfy.org). She looks at it before showing you.
 - **Browses the web** in her own window, and shows you what she's looking at. You can take the mouse back at any time.
 - **Sends in the minis**: up to four small helpers that research different things in parallel.
 - **Handles your files.** She creates, edits and tidies up, and anything she changes can be undone for 14 days.
@@ -57,9 +59,15 @@ The Android app can also run a small model by itself. Open **Models** on the pho
 
 ### Her voice, her ears and her eyes
 
-She speaks through [fish.audio](https://fish.audio), which has a free plan: create a key and paste it in. On the free plan her voice can take a while to start when their queue is busy: her words show up right away, and **Voice on calls → Automatic** in the settings picks a faster voice when needed. Without a key, she writes.
+She speaks through [fish.audio](https://fish.audio), which has a free plan: create a key and paste it in. On the free plan her voice can take a while to start when their queue is busy: her words show up right away, and on calls a similar, faster voice takes over when needed (**Settings → Call → Voice on calls**). Without a key, she writes.
 
 With a big graphics card, her voice on calls can also be made on your PC, with no account: **Settings → Call → Her voice on your graphics card**. It needs about 2.5 GB of free graphics memory on top of her brain, and downloads 1.8 GB with an NVIDIA card, 1.2 GB with another one. It is tested on NVIDIA; AMD and Intel cards are **still in testing**, so tell me how it goes.
+
+### Her drawings
+
+This part needs [ComfyUI](https://www.comfy.org/download), which is free, and an image model. The easiest is Z-Image Turbo, from ComfyUI's own templates. Reina finds ComfyUI by herself, opens it when you ask for a picture and closes it afterwards. She and the image model take turns on the graphics card, so expect one to three minutes per picture. Tested on an NVIDIA RTX 3090 with 24 GB. She won't draw nudity, gore or real people.
+
+### Your camera and your voice
 
 On a call, the **Camera** button lets you show her something: she gets one picture when you finish a sentence. It needs a brain that can see images.
 
@@ -113,7 +121,7 @@ Open an [issue](../../issues), or DM me where you found her. Please leave your k
 
 ## Thanks
 
-[llama.cpp](https://github.com/ggml-org/llama.cpp), [OpenCode](https://opencode.ai), [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Electron](https://www.electronjs.org), [three.js](https://threejs.org), [Lucide](https://lucide.dev) and the Archivo and JetBrains Mono fonts. Reina was drawn with Qwen-Image. 
+[llama.cpp](https://github.com/ggml-org/llama.cpp), [OpenCode](https://opencode.ai), [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Electron](https://www.electronjs.org), [three.js](https://threejs.org), [Temml](https://temml.org), [Lucide](https://lucide.dev) and the Archivo and JetBrains Mono fonts. Reina was drawn with Qwen-Image. 
 
 ## License
 

@@ -32,9 +32,13 @@ Elle marche aussi avec Ollama, LM Studio, vLLM, ou un fichier GGUF que tu as dé
 
 Sur Android, l’appli sait aussi faire tourner un petit modèle toute seule : PC éteint, même sans réseau, elle continue de discuter (sans internet, sans fichiers et sans voix). Les discussions rejoignent les autres quand ton PC revient. La puce graphique et le NPU Snapdragon y sont **encore en test**.
 
-Sa voix passe par [fish.audio](https://fish.audio), qui a une offre gratuite : crée une clé et colle-la. Avec l’offre gratuite, la voix peut se faire attendre quand il y a du monde : sa réponse s’affiche tout de suite, et le réglage **Voix en appel → Automatique** prend une voix plus rapide au besoin. La dictée tourne entièrement sur ton PC.
+Sa voix passe par [fish.audio](https://fish.audio), qui a une offre gratuite : crée une clé et colle-la. Avec l’offre gratuite, la voix peut se faire attendre quand il y a du monde : sa réponse s’affiche tout de suite, et en appel une voix proche, plus rapide, prend la suite au besoin (**Réglages → Appel → Voix en appel**). La dictée tourne entièrement sur ton PC.
 
 Avec une grosse carte graphique, sa voix en appel peut aussi être fabriquée sur ton PC, sans compte : **Réglages → Appel → Sa voix sur ta carte graphique**. Il faut environ 2,5 Go de mémoire graphique libre en plus de son cerveau. C’est testé sur NVIDIA ; sur AMD et Intel, c’est **encore en test**, alors dis-moi ce que ça donne.
+
+**Les devoirs** : montre-lui l’exercice en photo ou à la caméra. Elle le fait avec toi, étape par étape, et affiche des courbes, des quiz et des figures qui bougent. Elle peut se tromper : vérifie ce qui compte.
+
+**Ses dessins** : il faut [ComfyUI](https://www.comfy.org/download), gratuit, et un modèle d’image, le plus simple étant Z-Image Turbo. Reina ouvre ComfyUI quand tu demandes une image et le ferme ensuite. Compte une à trois minutes par image. Testé sur une RTX 3090 de 24 Go. Ni nudité, ni gore, ni vraie personne.
 
 En appel, le bouton **Caméra** sert à lui montrer quelque chose : elle reçoit une image quand tu finis ta phrase. Il faut un cerveau qui voit les images.
 

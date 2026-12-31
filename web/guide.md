@@ -33,6 +33,14 @@ mots: appel appeler téléphone parler voix micro raccrocher sous-titres entend 
 - Elle n'entend pas : vérifier l'autorisation du micro, puis Réglages, Appel, Micro et Sensibilité. Elle le coupe trop vite : monter « Temps avant de répondre ». Elle s'entend elle-même : éteindre « Tu peux lui couper la parole ».
 - Sa voix passe par fish.audio, sa voix à lui reste sur le PC.
 
+## Devoirs, cartes et dessins
+mots: devoir exercice maths géométrie pythagore thalès courbe fonction graphique quiz carte vrai faux révision réviser dessin dessiner image illustration comfyui fond
+- Devoirs : prendre l'exercice en photo (trombone, coller, ou Caméra en appel). Des boutons proposent : On le fait ensemble, Explique-moi, Fais-moi un quiz, Vérifie mes réponses. Elle avance étape par étape.
+- Cartes : elle les affiche dans la discussion, ou à l'écran pendant un appel. Courbes à zoomer avec réglages à glisser, étapes de calcul, vrai ou faux, quiz, cartes mémo à retourner, graphiques. Il suffit de lui demander.
+- Géométrie animée : Pythagore, Thalès, somme des angles, aire du triangle, aire du cercle, cercle trigonométrique, ou une figure à elle. Lecture, pause, étape avant ou après, et des curseurs pour changer les longueurs.
+- Elle peut se tromper en maths, surtout avec un petit modèle : vérifier un résultat important.
+- Dessins : lui demander une image. Il faut ComfyUI (gratuit) avec un modèle d'image, le plus simple étant Z-Image Turbo, et une bonne carte graphique. Réglages, Ses dessins : état, modèle, dossiers. Son modèle s'endort une à trois minutes pendant qu'elle dessine, puis elle regarde le résultat. Sous l'image : Enregistrer, Une autre version. Rien ne sort du PC. Ni nudité, ni gore, ni vraie personne. Pas disponible sur la version NAS.
+
 ## Mémoire et skills
 mots: mémoire souvenir retenir oublier effacer skill carnet journal
 - Menu, Sa mémoire (« Mémoire » sur l'accueil du téléphone) : Toi, Son carnet, Ses skills, Son journal. Tout se relit, s'ajoute et s'efface. Il peut aussi lui dire « retiens que… » ou « oublie que… ».

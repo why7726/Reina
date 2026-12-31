@@ -4,7 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Reina</title><meta name="theme-color" content="#050506">
 <link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="manifest" href="/reina.webmanifest">
 <link rel="preload" href="/polices/archivo/files/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ecran.css"><link rel="stylesheet" href="/tel.css"><link rel="stylesheet" href="/agent.css"><link rel="stylesheet" href="/depart.css"><link rel="stylesheet" href="/modeles.css">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ecran.css"><link rel="stylesheet" href="/cartes.css">
+<link rel="stylesheet" href="/tel.css"><link rel="stylesheet" href="/agent.css"><link rel="stylesheet" href="/depart.css"><link rel="stylesheet" href="/modeles.css">
 <script>if (/ReinaTel/.test(navigator.userAgent)) document.documentElement.classList.add('tel');</script>
 <script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
 </head>
@@ -36,6 +37,7 @@
     <div id="fil" role="log" aria-live="polite" tabindex="0"></div>
     <button id="bas" class="rond" aria-label="Revenir en bas" hidden><svg class="ic"><use href="/icones.svg#chevron-down"/></svg></button>
     <form id="saisie">
+      <div id="idees" hidden></div>
       <div id="joints" hidden></div>
       <label for="texte" class="cache">Ton message</label>
       <button type="button" class="rond" id="dicte" aria-label="Dicter"><svg class="ic"><use href="/icones.svg#mic"/></svg></button>
@@ -59,6 +61,7 @@
 <section id="appel" aria-label="Appel vocal" hidden>
   <p id="duree"><b>00:00</b><span id="phase" aria-live="polite"></span><em id="fait" aria-live="polite" hidden></em></p>
   <div id="cam" hidden><video playsinline muted aria-label="Ce que voit ta caméra"></video><span>Elle te voit quand tu parles</span><button class="rond" id="cam-tourne" aria-label="Changer de caméra" hidden><svg class="ic"><use href="/icones.svg#refresh-cw"/></svg></button></div>
+  <div id="tableau" hidden><button type="button" class="rond" id="tableau-x" aria-label="Fermer la carte"><svg class="ic"><use href="/icones.svg#x"/></svg></button><div></div></div>
   <canvas id="onde" aria-hidden="true"></canvas>
   <div id="sous" aria-live="polite"><p class="lui"></p><p class="elle"></p></div>
   <div class="commandes">
@@ -85,6 +88,7 @@
   <symbol id="marque" viewBox="0 0 64 64"><path fill="currentColor" d="M13 7 31 26 24.5 33 19.5 27.500 16.500 57H6Z"/><path fill="currentColor" d="M51 7 33 26 39.500 33 44.500 27.500 47.500 57H58Z"/><path fill="currentColor" d="M32 35 45 57H34.500L32 52.500 29.500 57H19Z"/></symbol>
   <symbol id="mot" viewBox="0 0 560 100"></symbol>
 </defs></svg>
+<script src="/lib/temml.min.js"></script>
 <script type="module" src="/js/reina.js"></script>
 </body>
 </html>
