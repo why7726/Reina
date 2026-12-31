@@ -67,6 +67,8 @@ With a big graphics card, her voice on calls can also be made on your PC, with n
 
 This part needs [ComfyUI](https://www.comfy.org/download), which is free, and an image model. The easiest is Z-Image Turbo, from ComfyUI's own templates. Reina finds ComfyUI by herself, opens it when you ask for a picture and closes it afterwards. She and the image model take turns on the graphics card, so expect one to three minutes per picture. Tested on an NVIDIA RTX 3090 with 24 GB. She won't draw nudity, gore or real people.
 
+No big graphics card? Connect an online service with your own key in **Settings → Her drawings → Who draws**: Nano Banana (Google), Flux (Black Forest Labs), GPT Image (OpenAI) or OpenRouter. You pay them directly for each picture, only the picture's description is sent, and you can cap how many she makes per day. This also works on the NAS version. It's new and I haven't tried it with a paid account yet, so tell me how it goes.
+
 ### Your camera and your voice
 
 On a call, the **Camera** button lets you show her something: she gets one picture when you finish a sentence. It needs a brain that can see images.

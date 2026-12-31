@@ -39,7 +39,7 @@ mots: devoir exercice maths géométrie pythagore thalès courbe fonction graphi
 - Cartes : elle les affiche dans la discussion, ou à l'écran pendant un appel. Courbes à zoomer avec réglages à glisser, étapes de calcul, vrai ou faux, quiz, cartes mémo à retourner, graphiques. Il suffit de lui demander.
 - Géométrie animée : Pythagore, Thalès, somme des angles, aire du triangle, aire du cercle, cercle trigonométrique, ou une figure à elle. Lecture, pause, étape avant ou après, et des curseurs pour changer les longueurs.
 - Elle peut se tromper en maths, surtout avec un petit modèle : vérifier un résultat important.
-- Dessins : lui demander une image. Il faut ComfyUI (gratuit) avec un modèle d'image, le plus simple étant Z-Image Turbo, et une bonne carte graphique. Réglages, Ses dessins : état, modèle, dossiers. Son modèle s'endort une à trois minutes pendant qu'elle dessine, puis elle regarde le résultat. Sous l'image : Enregistrer, Une autre version. Rien ne sort du PC. Ni nudité, ni gore, ni vraie personne. Pas disponible sur la version NAS.
+- Dessins : lui demander une image. Réglages, Ses dessins, Qui dessine. Ton PC : ComfyUI (gratuit) avec un modèle d'image, le plus simple étant Z-Image Turbo, et une bonne carte graphique ; son modèle s'endort une à trois minutes et rien ne sort du PC. Ou un service en ligne avec sa propre clé, payé à l'image : Nano Banana (Google), Flux, GPT Image (OpenAI), OpenRouter ; seule la description part, avec une limite d'images par jour réglable. Elle regarde le résultat si son modèle voit les images. Sous l'image : Enregistrer, Une autre version. Ni nudité, ni gore, ni vraie personne. Version NAS : services en ligne seulement.
 
 ## Mémoire et skills
 mots: mémoire souvenir retenir oublier effacer skill carnet journal

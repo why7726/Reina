@@ -39,7 +39,7 @@ mots: homework exercise math geometry pythagoras thales curve function graph cha
 - Cards: she shows them in the chat, or on screen during a call. Curves to zoom with sliders, calculation steps, true or false, quizzes, flash cards to flip, charts. Just ask her.
 - Animated geometry: Pythagoras, Thales, sum of angles, area of a triangle, area of a circle, unit circle, or a figure of her own. Play, pause, previous or next step, and sliders to change the lengths.
 - She can get math wrong, especially with a small model: check an important result.
-- Drawings: ask her for a picture. It needs ComfyUI (free) with an image model, the easiest being Z-Image Turbo, and a good graphics card. Settings, Her drawings: status, model, folders. Her model sleeps for one to three minutes while she draws, then she looks at the result. Under the picture: Save, Another version. Nothing leaves the PC. No nudity, no gore, no real person. Not available on the NAS version.
+- Drawings: ask her for a picture. Settings, Her drawings, Who draws. Your PC: ComfyUI (free) with an image model, the easiest being Z-Image Turbo, and a good graphics card; her model sleeps for one to three minutes and nothing leaves the PC. Or an online service with your own key, paid per picture: Nano Banana (Google), Flux, GPT Image (OpenAI), OpenRouter; only the description is sent, with an adjustable daily limit. She looks at the result if her model can see images. Under the picture: Save, Another version. No nudity, no gore, no real person. NAS version: online services only.
 
 ## Memory and skills
 mots: memory remember forget erase delete skill notebook journal diary
